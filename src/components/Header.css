@@ -11,13 +11,12 @@ header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background-color: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(10px);
+  background-color: transparent;
   animation: fadeInUp 1.5s ease-out; 
 }
 
 header.scrolled {
-  background-color: rgba(0, 0, 0, 0.9); 
+  background-color: transparent;
 }
 
 /* Logo */
@@ -193,8 +192,9 @@ nav ul li a.active {
 /* responsive */
 @media (max-width: 768px) {
   header {
-    margin-left: 20px;
-    margin-right: 20px;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 10px 12px;
   }
 
   .header-logo-hamburger {
@@ -205,8 +205,35 @@ nav ul li a.active {
     margin-right: 20px;
   }
 
+  nav {
+    min-width: 0;
+    justify-content: flex-start;
+  }
+
   nav ul {
-    display: none; 
+    display: flex;
+    justify-content: flex-start;
+    gap: clamp(14px, 4vw, 22px);
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 0 2px 6px;
+  }
+
+  nav ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  nav ul li {
+    flex: 0 0 auto;
+    margin-top: 0;
+  }
+
+  nav ul li a {
+    display: block;
+    padding: 8px 2px;
+    white-space: nowrap;
   }
 
   .hamburger-icon.active + .dropdown-menu {
