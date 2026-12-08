@@ -1,6 +1,33 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import { init, send } from "emailjs-com";
+import {
+  FaCheckCircle,
+  FaExclamationCircle,
+  FaInstagram,
+  FaLine,
+  FaLinkedinIn,
+  FaPaperPlane,
+} from "react-icons/fa";
+import Reveal from "./Reveal";
 import "./Contact.css";
+
+const SOCIAL_CHANNELS = [
+  {
+    name: "LINE",
+    href: "https://line.me/ti/p/GrKcxyc5qX",
+    Icon: FaLine,
+  },
+  {
+    name: "Instagram",
+    href: "https://instagram.com/dolisyuu",
+    Icon: FaInstagram,
+  },
+  {
+    name: "LinkedIn",
+    href: "https://ipb.link/linkedin-dolisy",
+    Icon: FaLinkedinIn,
+  },
+];
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -8,19 +35,28 @@ const Contact = () => {
     email: "",
     message: "",
   });
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
 
-  init("ZuOK4LvDo0f2WhcST"); 
+  useEffect(() => {
+    init("ZuOK4LvDo0f2WhcST");
+  }, []);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
+    setFormData((prev) => ({
+      ...prev,
       [name]: value,
     }));
+    if (status === "success" || status === "error") {
+      setStatus("idle");
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (status === "sending") return;
+
+    setStatus("sending");
 
     const emailParams = {
       from_name: formData.name,
@@ -29,86 +65,112 @@ const Contact = () => {
     };
 
     send("service_g743mtc", "template_jb7a1me", emailParams)
-      .then((response) => {
-        console.log("Correo enviado exitosamente:", response);
-        alert("¡Tu mensaje ha sido enviado!");
-        setFormData({
-          name: "",
-          email: "",
-          message: "",
-        }); 
+      .then(() => {
+        setStatus("success");
+        setFormData({ name: "", email: "", message: "" });
       })
       .catch((error) => {
-        console.error("Error al enviar el correo:", error);
-        alert("Hubo un error al enviar el mensaje, por favor inténtalo nuevamente.");
+        console.error("Failed to send email:", error);
+        setStatus("error");
       });
   };
 
   return (
     <div className="contact-container">
-      <h2 className="contact-title">FIND ME ON</h2>
-      <div className="social-icons">
-       
-        <a href="https://line.me/ti/p/GrKcxyc5qX" target="_blank" rel="noopener noreferrer" className="social-icon">
-          <i className="fab fa-line"></i>
-        </a>
-        <a href="https://instagram.com/dolisyuu" target="_blank" rel="noopener noreferrer" className="social-icon">
-          <i className="fab fa-instagram"></i>
-        </a>
-        <a href="https://ipb.link/linkedin-dolisy" target="_blank" rel="noopener noreferrer" className="social-icon">
-          <i className="fab fa-linkedin-in"></i>
-        </a>
-      </div>
+      <Reveal variant="fade-up" className="editorial-section-head editorial-section-head--centered">
+        <span className="editorial-kicker">05 / Correspondence</span>
+        <h2 className="editorial-title">
+          Get in <em>Touch</em>
+        </h2>
+        <p className="editorial-lead">
+          Open to technical collaborations, design conversations, or a friendly hello.
+        </p>
+      </Reveal>
 
-      <p className="contact-text">
-        If you want to get in touch with me, feel free to send a message. I’d love to hear from you!
-      </p>
+      {/* Horizontal Logo-Only Social Links */}
+      <Reveal variant="fade-up" delay={70} className="contact-social-row" aria-label="Social Media">
+        {SOCIAL_CHANNELS.map(({ name, href, Icon }) => (
+          <a
+            key={name}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contact-social-logo"
+            aria-label={name}
+            title={name}
+          >
+            <Icon aria-hidden="true" />
+          </a>
+        ))}
+      </Reveal>
 
-      <form className="contact-form" onSubmit={handleSubmit}>
-        <h3 className="form-title">Contact Me</h3>
+      <Reveal variant="fade-up" delay={130} className="contact-form-wrap">
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                value={formData.name}
+                onChange={handleInputChange}
+                placeholder="Your Name"
+                required
+              />
+            </div>
 
-        <div className="form-group">
-          <label htmlFor="name">NAME</label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            value={formData.name}
-            onChange={handleInputChange}
-            placeholder="Your Name"
-            required
-          />
-        </div>
+            <div className="form-group">
+              <label htmlFor="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value={formData.email}
+                onChange={handleInputChange}
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+          </div>
 
-        <div className="form-group">
-          <label htmlFor="email">EMAIL</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            value={formData.email}
-            onChange={handleInputChange}
-            placeholder="Your Email"
-            required
-          />
-        </div>
+          <div className="form-group">
+            <label htmlFor="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows={4}
+              value={formData.message}
+              onChange={handleInputChange}
+              placeholder="Write your message here..."
+              required
+            />
+          </div>
 
-        <div className="form-group">
-          <label htmlFor="message">MESSAGE</label>
-          <textarea
-            id="message"
-            name="message"
-            value={formData.message}
-            onChange={handleInputChange}
-            placeholder="Your Message"
-            required
-          ></textarea>
-        </div>
+          {status === "success" && (
+            <div className="form-feedback is-success" role="status">
+              <FaCheckCircle aria-hidden="true" />
+              <span>Your message has been sent. Thank you for reaching out!</span>
+            </div>
+          )}
 
-        <button type="submit" className="submit-button">
-          Send Message
-        </button>
-      </form>
+          {status === "error" && (
+            <div className="form-feedback is-error" role="alert">
+              <FaExclamationCircle aria-hidden="true" />
+              <span>Unable to send right now. Please try again or connect via LinkedIn.</span>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            className="submit-button"
+            disabled={status === "sending"}
+          >
+            <span>{status === "sending" ? "Sending..." : "Send Message"}</span>
+            <FaPaperPlane className="submit-icon" aria-hidden="true" />
+          </button>
+        </form>
+      </Reveal>
     </div>
   );
 };

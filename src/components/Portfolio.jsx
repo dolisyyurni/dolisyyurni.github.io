@@ -1,48 +1,65 @@
-import React from 'react';
-import './Portfolio.css';
-import VerticalCarousel from './VerticalCarousel';
+import { FaArrowRight, FaGithub } from "react-icons/fa";
+import Reveal from "./Reveal";
+import VerticalCarousel from "./VerticalCarousel";
+import "./Portfolio.css";
 
 const Portfolio = () => {
   return (
     <div className="portfolio-container">
-
-      {/* EDITING VIDEO Section */}
-      <section className="portfolio-section">
-        <h1 className="portfolio-title">Editing Video</h1>
-        <div className="portfolio-content">
-          {/* Vimeo Video */}
-          <div className="portfolio-video">
-            <iframe
-              src="https://player.vimeo.com/video/1044901492?autoplay=1"
-              title="Vimeo Video"
-              frameBorder="0"
-              allow="autoplay; fullscreen"
-              allowFullScreen
-            ></iframe>
-          </div>
-          {/* Text Section */}
-          <div className="portfolio-description">
-            <p>
-              Dive into video editing projects that highlight creativity and storytelling. This embedded video showcases the journey of transforming ideas into visuals that captivate and inspire.
-            </p>
-          </div>
+      <Reveal variant="fade-up" className="editorial-section-head">
+        <div>
+          <span className="editorial-kicker">03 / Selected Works</span>
+          <h2 className="editorial-title">
+            Creative <em>Portfolio</em>
+          </h2>
         </div>
+        <p className="editorial-lead">
+          Visual storytelling across motion editing, poster design, and ongoing software
+          explorations.
+        </p>
+      </Reveal>
+
+      {/* Poster Design Gallery */}
+      <section className="portfolio-posters" aria-labelledby="poster-design-heading">
+        <Reveal variant="fade-up" className="poster-subhead">
+          <div>
+            <span className="portfolio-meta-label">Graphic Craft · 06 Selected Posters</span>
+            <h3 id="poster-design-heading" className="poster-heading">
+              Poster Design Archive
+            </h3>
+          </div>
+          <p className="poster-hint">
+            Swipe or use controls to browse; click the active poster to inspect full scale.
+          </p>
+        </Reveal>
+
+        <Reveal variant="fade-up" delay={100}>
+          <VerticalCarousel />
+        </Reveal>
       </section>
 
-      <section className="portofolio-section">
-      </section>
+      {/* Authentic GitHub & Code Archive Link Row (No placeholder content) */}
+      <Reveal variant="fade-up" className="code-archive-strip">
+        <div className="code-archive-copy">
+          <span className="portfolio-meta-label">Software &amp; Experiments</span>
+          <h3>Code Repositories &amp; Technical Work</h3>
+          <p>
+            Web development exercises, coursework, and ongoing Computer Science explorations are
+            documented openly on GitHub.
+          </p>
+        </div>
 
-      {/* DESIGN POSTER Section */}
-      <section className="portfolio-section">
-        <h1 className="portfolio-title">Design Poster</h1>
-        <VerticalCarousel />
-      </section>
-
-      {/* Projects Section */}
-      <section className="projects-section">
-        <h2 className="projects-title">Projects</h2>
-        <p className="projects-description">Coming Soon</p>
-      </section>
+        <a
+          href="https://github.com/dolisyyurni"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="code-archive-link"
+        >
+          <FaGithub aria-hidden="true" />
+          <span>github.com/dolisyyurni</span>
+          <FaArrowRight className="archive-arrow" aria-hidden="true" />
+        </a>
+      </Reveal>
     </div>
   );
 };

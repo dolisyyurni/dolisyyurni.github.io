@@ -1,40 +1,42 @@
-import React, { useState, useEffect, useRef } from 'react';
-import './LoadingScreen.css';
+import { useEffect, useState } from "react";
+import "./LoadingScreen.css";
 
 const LoadingScreen = () => {
-  const [isLoading, setIsLoading] = useState(true);
-  const containerRef = useRef(null);
+  const [phase, setPhase] = useState("active");
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 1000); 
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-    return () => clearTimeout(timer);
-  }, []);
+    if (prefersReduced) {
+      setPhase("gone");
+      return;
+    }
 
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      if (containerRef.current) {
-        const { clientX, clientY } = e;
-        containerRef.current.style.backgroundPosition = `${clientX / 20}px ${clientY / 20}px`;
-      }
+    const leaveTimer = setTimeout(() => setPhase("leaving"), 420);
+    const doneTimer = setTimeout(() => setPhase("gone"), 840);
+
+    return () => {
+      clearTimeout(leaveTimer);
+      clearTimeout(doneTimer);
     };
-
-    document.addEventListener('mousemove', handleMouseMove);
-    
-    return () => document.removeEventListener('mousemove', handleMouseMove);
   }, []);
+
+  if (phase === "gone") return null;
 
   return (
-    <>
-      {isLoading && (
-        <div className="loading-screen" ref={containerRef}>
-          <div className="spinner"></div>
-          <div className="pompons"></div>
+    <div
+      className={`loading-screen ${phase === "leaving" ? "is-leaving" : ""}`}
+      aria-hidden="true"
+    >
+      <div className="loading-content">
+        <span className="loading-wordmark">Dolisy Yurni</span>
+        <div className="loading-bar-track">
+          <div className="loading-bar-fill" />
         </div>
-      )}
-    </>
+      </div>
+    </div>
   );
 };
 

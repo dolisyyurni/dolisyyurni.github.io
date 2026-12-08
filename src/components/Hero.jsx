@@ -1,75 +1,165 @@
-import React from "react";
-
-import "./Hero.css";
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { useState } from "react";
+import { animated, useSpring } from "@react-spring/web";
+import { FaArrowRight, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import dolisyImage from "./img/dolisyy.png";
-
-
+import "./Hero.css";
 
 const Hero = () => {
+  const [hovered, setHovered] = useState(false);
+
+  const [tiltStyle, api] = useSpring(() => ({
+    rotateX: 0,
+    rotateY: 0,
+    scale: 1,
+    config: { mass: 2, tension: 210, friction: 22 },
+  }));
+
+  const handleMouseMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    api.start({
+      rotateX: -py * 14,
+      rotateY: px * 14,
+      scale: 1.03,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setHovered(false);
+    api.start({ rotateX: 0, rotateY: 0, scale: 1 });
+  };
+
   return (
-
-    <section className="hero">
-      <div className="hero-content">
+    <div className="hero">
+      <div className="hero-inner">
         <div className="hero-text">
-          <h1 className="hero-title">
-            <span className="purple-text bold-text">Hello</span>, I'm
-            <br />
-            <span className="hero-name">DOLISY YURNI</span>
+          <p className="hero-kicker hero-anim" style={{ "--delay": "80ms" }}>
+            IPB University · Bogor, Indonesia
+          </p>
+
+          <h1 className="hero-title hero-anim" style={{ "--delay": "160ms" }}>
+            <span className="hero-greeting">Hello, I&apos;m</span>
+            <span className="hero-name">Dolisy Yurni</span>
           </h1>
-          <p className="hero-subtitle">
-            Yap, a <span className="purple-text bold-text">Computer Science</span> Student
+
+          <p className="hero-role hero-anim" style={{ "--delay": "240ms" }}>
+            Computer Science Student — Web Development, Cybersecurity &amp; AI
           </p>
 
-          <p className="hero-description">
-            I am an undergraduate student at IPB University, Indonesia, pursuing a degree in Computer Science.
-            Passionate in several key areas of technology, including web development, cybersecurity, and machine learning or artificial intelligence.
-          </p>
-          <p className="hero-description">
-            Explored new opportunities and pushing my boundaries,
-            which led me to pursue higher education in one of the most innovative fields today—technology.
-          </p>
+          <div className="hero-copy hero-anim" style={{ "--delay": "320ms" }}>
+            <p>
+              I am an undergraduate student at IPB University, Indonesia, pursuing a degree in
+              Computer Science. Passionate in several key areas of technology, including web
+              development, cybersecurity, and machine learning or artificial intelligence.
+            </p>
+            <p>
+              Exploring new opportunities and pushing my boundaries led me to pursue higher
+              education in one of the most innovative fields today—technology.
+            </p>
+          </div>
 
-          <div className="hero-buttons">
-            <a href="#aboutme" className="hero-button">
-              Learn More
+          <div className="hero-actions hero-anim" style={{ "--delay": "400ms" }}>
+            <a href="#aboutme" className="hero-button hero-button--primary">
+              <span>Learn More</span>
+              <FaArrowRight className="btn-arrow" aria-hidden="true" />
             </a>
-            <a href="#portfolio" className="hero-button">
-              My Projects
+            <a href="#portfolio" className="hero-button hero-button--secondary">
+              <span>My Projects</span>
+            </a>
+          </div>
+
+          <div className="hero-inline-socials hero-anim" style={{ "--delay": "480ms" }}>
+            <a
+              href="https://github.com/dolisyyurni"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-social-link"
+              aria-label="GitHub Profile"
+            >
+              <FaGithub aria-hidden="true" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href="https://ipb.link/linkedin-dolisy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-social-link"
+              aria-label="LinkedIn Profile"
+            >
+              <FaLinkedin aria-hidden="true" />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href="https://instagram.com/dolisyuu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-social-link"
+              aria-label="Instagram Profile"
+            >
+              <FaInstagram aria-hidden="true" />
+              <span>Instagram</span>
             </a>
           </div>
         </div>
-        <div className="hero-image-container">
-          <img src={dolisyImage} alt="Dolisy Yurni" className="profile-photo" />
-        </div>
-        <div className="social-links">
-          <a
-            href="https://github.com/dolisyyurni"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-icon"
-          >
-            <FaGithub />
-          </a>
-          <a
-            href="https://ipb.link/linkedin-dolisy"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-icon"
-          >
-            <FaLinkedin />
-          </a>
-          <a
-            href="https://instagram.com/dolisyuu"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-icon"
-          >
-            <FaInstagram />
-          </a>
+
+        <div className="hero-visual hero-anim" style={{ "--delay": "220ms" }}>
+          <div className="portrait-float-wrap">
+            <animated.div
+              className={`portrait-stage ${hovered ? "is-hovered" : ""}`}
+              onMouseMove={handleMouseMove}
+              onMouseEnter={() => setHovered(true)}
+              onMouseLeave={handleMouseLeave}
+              style={{
+                transform: tiltStyle.rotateX.to(
+                  (rx) =>
+                    `perspective(900px) rotateX(${rx}deg) rotateY(${tiltStyle.rotateY.get()}deg) scale(${tiltStyle.scale.get()})`
+                ),
+              }}
+            >
+              <div className="portrait-glow" aria-hidden="true" />
+              <div className="portrait-ring portrait-ring--outer" aria-hidden="true" />
+              <div className="portrait-ring portrait-ring--inner" aria-hidden="true" />
+
+              <div className="portrait-frame">
+                <img src={dolisyImage} alt="Portrait of Dolisy Yurni" className="profile-photo" />
+              </div>
+            </animated.div>
+          </div>
         </div>
       </div>
-    </section>
+
+      {/* Minimal vertical edge social rail on wide desktop */}
+      <aside className="social-links" aria-label="Social Media Links">
+        <a
+          href="https://github.com/dolisyyurni"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="social-icon"
+          aria-label="GitHub"
+        >
+          <FaGithub />
+        </a>
+        <a
+          href="https://ipb.link/linkedin-dolisy"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="social-icon"
+          aria-label="LinkedIn"
+        >
+          <FaLinkedin />
+        </a>
+        <a
+          href="https://instagram.com/dolisyuu"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="social-icon"
+          aria-label="Instagram"
+        >
+          <FaInstagram />
+        </a>
+      </aside>
+    </div>
   );
 };
 

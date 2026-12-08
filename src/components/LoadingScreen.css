@@ -1,31 +1,54 @@
 .loading-screen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: #D9D5F2;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background-color: #19132b;
+  transition: opacity 0.4s var(--ease-editorial);
+}
+
+.loading-screen.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.loading-wordmark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink-primary);
+}
+
+.loading-bar-track {
+  width: 120px;
+  height: 1px;
+  background: rgba(247, 244, 239, 0.16);
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background-color: var(--accent);
+  animation: loaderFill 0.42s var(--ease-editorial) forwards;
+}
+
+@keyframes loaderFill {
+  from {
+    transform: scaleX(0);
   }
-  
-  .spinner {
-    width: 60px;
-    height: 60px;
-    border: 6px solid #AEACF2;
-    border-top: 6px solid #4973F2;
-    border-radius: 50%;
-    animation: spin 1.5s linear infinite;
+  to {
+    transform: scaleX(1);
   }
-  
-  @keyframes spin {
-    0% {
-      transform: rotate(0deg);
-    }
-    100% {
-      transform: rotate(360deg);
-    }
-  }
-  
+}

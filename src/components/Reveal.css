@@ -1,0 +1,44 @@
+.reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity var(--reveal-duration, 620ms) var(--ease-editorial) var(--reveal-delay, 0ms),
+    transform var(--reveal-duration, 620ms) var(--ease-editorial) var(--reveal-delay, 0ms);
+}
+
+.reveal--fade-up {
+  transform: translate3d(0, 18px, 0);
+}
+
+.reveal--fade-down {
+  transform: translate3d(0, -16px, 0);
+}
+
+.reveal--fade-left {
+  transform: translate3d(20px, 0, 0);
+}
+
+.reveal--fade-right {
+  transform: translate3d(-20px, 0, 0);
+}
+
+.reveal--scale-up {
+  transform: scale(0.97) translate3d(0, 12px, 0);
+}
+
+.reveal--blur-in {
+  transform: translate3d(0, 14px, 0);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
