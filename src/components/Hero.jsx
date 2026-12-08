@@ -31,10 +31,10 @@ const Hero = () => {
           </p>
 
           <div className="hero-buttons">
-            <a href="/aboutme" className="hero-button">
+            <a href="#aboutme" className="hero-button">
               Learn More
             </a>
-            <a href="/portfolio" className="hero-button">
+            <a href="#portfolio" className="hero-button">
               My Projects
             </a>
 

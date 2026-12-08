@@ -82,6 +82,16 @@ body {
   z-index: 3; 
 }
 
+.page-section {
+  min-height: 100vh;
+  scroll-margin-top: 76px;
+}
+
+.home-section {
+  display: flex;
+  align-items: center;
+}
+
 .aboutme,
 .blog,
 .certifications,
@@ -102,26 +112,12 @@ body {
   z-index: 3; 
 }
 
+.header {
+  position: sticky;
+  top: 0;
+}
+
 .hero, .home, .portfolio {
   z-index: 3;
 }
 
-@media (max-width: 1024px) {
-  html, body {
-    min-width: 1200px;
-    overflow-x: scroll; /* Permite desplazamiento horizontal */
-  }
-
-  .hero-title {
-    font-size: 3rem; /* Tamaño fijo */
-  }
-
-  .hero-description {
-    font-size: 1.2rem; /* Tamaño fijo */
-  }
-
-  .profile-photo {
-    width: 400px;
-    height: 400px;
-  }
-}

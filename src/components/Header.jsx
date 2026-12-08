@@ -1,66 +1,43 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import './Header.css'; 
-import { FaBars } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [menuVisible, setMenuVisible] = useState(false);
-  const menuRef = useRef(null);
-  const hamburgerRef = useRef(null);
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     const onScroll = () => {
-      requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 50);
-      });
+      setScrolled(window.scrollY > 50);
     };
-
     window.addEventListener('scroll', onScroll);
-
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (
-        menuRef.current &&
-        !menuRef.current.contains(event.target) &&
-        hamburgerRef.current &&
-        !hamburgerRef.current.contains(event.target)
-      ) {
-        setMenuVisible(false);
-      }
-    };
-
-    document.addEventListener('click', handleClickOutside);
-
-    return () => document.removeEventListener('click', handleClickOutside);
+    const sections = document.querySelectorAll('.page-section');
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { threshold: [0.2, 0.45, 0.7] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
-
-  const toggleMenu = () => {
-    setMenuVisible((prev) => !prev);
-  };
 
   return (
     <header className={`header ${scrolled ? 'scrolled' : ''}`}>
-      <nav className={`nav ${scrolled ? 'scrolled' : ''}`}>
+      <nav className={`nav ${scrolled ? 'scrolled' : ''}`} aria-label="Navigasi utama">
         <ul>
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <Link to="/aboutme">About Me</Link>
-          </li>
-          <li>
-            <Link to="/portfolio">Portfolio</Link>
-          </li>
-          <li>
-            <Link to="/blog">Blog</Link>
-          </li>
-          <li>
-            <Link to="/contact">Contact</Link>
-          </li>
+          {[
+            ['home', 'Home'], ['aboutme', 'About Me'], ['portfolio', 'Portfolio'],
+            ['blog', 'Blog'], ['contact', 'Contact'],
+          ].map(([id, label]) => (
+            <li key={id}>
+              <a href={`#${id}`} className={activeSection === id ? 'active' : ''}
+                aria-current={activeSection === id ? 'location' : undefined}>{label}</a>
+            </li>
+          ))}
         </ul>
       </nav>
       
