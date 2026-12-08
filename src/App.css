@@ -2,11 +2,16 @@
   position: relative;
   min-height: 100vh;
   background-color: var(--bg-canvas);
+  isolation: isolate;
+}
+
+.app-background-image {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
   background-size: cover;
   background-repeat: no-repeat;
-  background-attachment: fixed;
   background-position: center;
-  isolation: isolate;
 }
 
 /* Balanced twilight scrim over bgq.jpg, preserving contrast */
@@ -14,14 +19,8 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
   background: rgba(18, 13, 33, 0.44);
-}
-
-@media (hover: none), (pointer: coarse), (max-width: 768px) {
-  .app-shell {
-    background-attachment: scroll;
-  }
 }
 
 /* Subtle 2px Reading Progress Indicator */

@@ -11,7 +11,12 @@ import "./App.css";
 
 function App() {
   return (
-    <div className="app-shell" style={{ backgroundImage: `url(${bgImage})` }}>
+    <div className="app-shell">
+      <div
+        className="app-background-image"
+        style={{ backgroundImage: `url(${bgImage})` }}
+        aria-hidden="true"
+      />
       <LoadingScreen />
       <div className="app-backdrop-overlay" aria-hidden="true" />
 
