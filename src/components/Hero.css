@@ -130,9 +130,10 @@ header {
 
 /* Buttons */
 .hero-buttons {
+    width: 100%;
     margin-bottom: 20px;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
 }
 
 
@@ -156,7 +157,8 @@ header {
 
 /* style for spotify button */
 .hero-spotify-buttons a {
-    display: inline-block;
+    display: block;
+    box-sizing: border-box;
     padding: 12px 30px;
     background-color: #7569BF;
     color: white;
@@ -164,7 +166,7 @@ header {
     font-weight: bold;
     border-radius: 12px;
     transition: background-color 0.3s;
-    width: 25vw;
+    width: 100%;
     text-align: center;
 }
 
@@ -176,7 +178,10 @@ header {
 
 
 .hero-button {
+    flex: 0 0 25vw;
+    box-sizing: border-box;
     display: inline-block;
+    width: 25vw;
     padding: 12px 30px;
     background-color: #7569BF;
     color: white;
@@ -186,6 +191,11 @@ header {
     margin-right: 10px;
     transition: background-color 0.3s;
     animation: fadeInText 1.5s ease-out;
+    text-align: center;
+}
+
+.hero-button:last-child {
+    margin-right: 0;
 }
 
 .hero-button:hover {
