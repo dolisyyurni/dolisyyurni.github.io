@@ -10,7 +10,7 @@ const CertificationsSection = () => {
         <div className="certification-media">
           <img
             src={cert1}
-            alt="Career Essentials in Cybersecurity Certificate issued by Microsoft and LinkedIn"
+            alt="Career Essentials Certificate issued by Microsoft and LinkedIn"
             className="certification-thumb"
             loading="lazy"
           />
@@ -19,10 +19,10 @@ const CertificationsSection = () => {
         <div className="certification-body">
           <span className="editorial-kicker">02 / Credential · 2025</span>
           <h2 id="certifications-heading" className="certification-title">
-            Career Essentials in <em>Cybersecurity</em>
+            Career Essentials <em>Certificate</em>
           </h2>
           <p className="certification-issuer">
-            Issued by Microsoft &amp; LinkedIn Learning — foundational mastery in threat
+            Issued by Microsoft &amp; LinkedIn Learning, with foundational mastery in threat
             landscape analysis, security hygiene, and network defense principles.
           </p>
 

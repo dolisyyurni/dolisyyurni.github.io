@@ -13,7 +13,7 @@ import "./Timeline.css";
 const TIMELINE_DATA = [
   {
     id: "jhs",
-    period: "2018 — 2021",
+    period: "2018 to 2021",
     yearBadge: "2018",
     level: "Junior High School",
     title: "Sugar Group Junior High School",
@@ -45,12 +45,12 @@ const TIMELINE_DATA = [
   },
   {
     id: "shs",
-    period: "2021 — 2024",
+    period: "2021 to 2024",
     yearBadge: "2021",
     level: "Senior High School",
     title: "Kibang 1 Senior High School",
     summary:
-      "Expanded into competitive science, scouting leadership, and visual design—earning multiple 1st place titles.",
+      "Expanded into competitive science, scouting leadership, and visual design, earning multiple 1st place titles.",
     Icon: FaAward,
     achievements: [
       {
@@ -90,7 +90,7 @@ const TIMELINE_DATA = [
   },
   {
     id: "uni",
-    period: "2024 — Present",
+    period: "2024 to Present",
     yearBadge: "2024",
     level: "Undergraduate · Computer Science",
     title: "IPB University",

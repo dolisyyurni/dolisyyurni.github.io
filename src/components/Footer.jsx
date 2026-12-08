@@ -86,7 +86,7 @@ const Footer = () => {
           <div className="footer-brand">
             <span className="footer-logo">Dolisy Yurni</span>
             <p className="footer-description">
-              Passionate developer focused on building user-centric solutions. Let&apos;s connect
+              Passionate developer focused on building user centric solutions. Let&apos;s connect
               and collaborate on thoughtful projects.
             </p>
           </div>
@@ -127,7 +127,7 @@ const Footer = () => {
         </div>
 
         <div className="footer-bottom">
-          <p className="footer-text">&copy; {year} Dolisy Yurni &mdash; All Rights Reserved.</p>
+          <p className="footer-text">&copy; {year} Dolisy Yurni &middot; All Rights Reserved.</p>
           <nav className="footer-nav" aria-label="Footer Navigation">
             <a href="#home">Home</a>
             <a href="#aboutme">About</a>

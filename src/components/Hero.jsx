@@ -44,18 +44,18 @@ const Hero = () => {
           </h1>
 
           <p className="hero-role hero-anim" style={{ "--delay": "240ms" }}>
-            Computer Science Student — Web Development, Cybersecurity &amp; AI
+            Computer Science Student, Web Development &amp; AI
           </p>
 
           <div className="hero-copy hero-anim" style={{ "--delay": "320ms" }}>
             <p>
               I am an undergraduate student at IPB University, Indonesia, pursuing a degree in
               Computer Science. Passionate in several key areas of technology, including web
-              development, cybersecurity, and machine learning or artificial intelligence.
+              development, machine learning, and artificial intelligence.
             </p>
             <p>
               Exploring new opportunities and pushing my boundaries led me to pursue higher
-              education in one of the most innovative fields today—technology.
+              education in one of the most innovative fields today, technology.
             </p>
           </div>
 

@@ -18,7 +18,7 @@ const CARD_DATA = [
     text: "Exploring the culture of the archipelago as well as batik ladle workshops and making clay crafts.",
     image: "/img/loasema.jpg",
     expandedText:
-      "Participating in Lokasena, an initiative that explores the rich cultural heritage of the Indonesian culture through batik workshops and clay craftmaking, offers a multifaceted learning experience. Develop practical skills in traditional art forms, such as creating intricate batik designs using wax-resist dyeing techniques and crafting functional or decorative items from clay. Furthermore, gain a deeper understanding of Indonesia’s diverse cultural history, artistic expressions, and the significance of these crafts in local traditions and communities. This hands-on engagement fosters creativity, cultural appreciation, and an awareness of the importance of preserving intangible cultural heritage.",
+      "Participating in Lokasena, an initiative that explores the rich cultural heritage of the Indonesian culture through batik workshops and clay craftmaking, offers a multifaceted learning experience. Develop practical skills in traditional art forms, such as creating intricate batik designs using wax resist dyeing techniques and crafting functional or decorative items from clay. Furthermore, gain a deeper understanding of Indonesia’s diverse cultural history, artistic expressions, and the significance of these crafts in local traditions and communities. This hands on engagement fosters creativity, cultural appreciation, and an awareness of the importance of preserving intangible cultural heritage.",
   },
   {
     title: "International Education Festival",
@@ -26,7 +26,7 @@ const CARD_DATA = [
     text: "An expo designed to connect students with international student organizations and global opportunities.",
     image: "/img/inter fest.jpg",
     expandedText:
-      "International Education Festival provides an invaluable opportunity to gain insights into global educational pathways and connect with international student organizations. I acquired knowledge about study abroad programs, scholarships, and institutions worldwide, enabling me to make informed decisions about pursuing education on a global scale. Additionally, I developed cross-cultural communication skills by engaging with representatives and peers from diverse cultural backgrounds. This experience not only broadens my academic and career horizons but also enhances my understanding of international collaboration and the value of global networks in today's interconnected world.",
+        "International Education Festival provides an invaluable opportunity to gain insights into global educational pathways and connect with international student organizations. I acquired knowledge about study abroad programs, scholarships, and institutions worldwide, enabling me to make informed decisions about pursuing education on a global scale. Additionally, I developed cross cultural communication skills by engaging with representatives and peers from diverse cultural backgrounds. This experience not only broadens my academic and career horizons but also enhances my understanding of international collaboration and the value of global networks in today's interconnected world.",
   },
   {
     title: "Puncak Bogor",
@@ -34,7 +34,7 @@ const CARD_DATA = [
     text: "Class bonding and farewell party for medical students at Puncak Bogor.",
     image: "/img/punak.jpg",
     expandedText:
-      "Attending a class bonding and farewell party for medical students at Puncak Bogor offers a unique opportunity to strengthen interpersonal connections and foster a sense of camaraderie among peers. Through collaborative activities and informal interactions, build up teamwork, communication, and social skills that are essential for professional and personal growth. Moreover, this activity provides a platform to reflect on shared experiences, celebrate achievements, and build lasting memories in a serene and inspiring environment. Such gatherings can also enhance emotional well-being and reinforce a supportive network crucial for navigating future challenges in the medical field.",
+      "Attending a class bonding and farewell party for medical students at Puncak Bogor offers a unique opportunity to strengthen interpersonal connections and foster a sense of camaraderie among peers. Through collaborative activities and informal interactions, build up teamwork, communication, and social skills that are essential for professional and personal growth. Moreover, this activity provides a platform to reflect on shared experiences, celebrate achievements, and build lasting memories in a serene and inspiring environment. Such gatherings can also enhance emotional wellbeing and reinforce a supportive network crucial for navigating future challenges in the medical field.",
   },
   {
     title: "Agrisymphony",
@@ -50,7 +50,7 @@ const CARD_DATA = [
     text: "From Pixel to Pattern: A Deep Dive into Computer Vision.",
     image: "/img/data mining.jpg",
     expandedText:
-      'Participating in the "From Pixel to Pattern: A Deep Dive into Computer Vision" data mining workshop provides a comprehensive introduction to the principles and techniques of computer vision. Acquire valuable knowledge in image processing, pattern recognition, and machine learning, learning how to extract meaningful insights from visual data. Furthermore, hands-on activities and real-world applications will enhance my technical skills in utilizing advanced algorithms and tools commonly employed in the field. This workshop also fosters problem-solving and analytical abilities, equipping me with the expertise to address complex challenges in industries such as artificial intelligence, healthcare, robotics, and more.',
+        'Participating in the "From Pixel to Pattern: A Deep Dive into Computer Vision" data mining workshop provides a comprehensive introduction to the principles and techniques of computer vision. Acquire valuable knowledge in image processing, pattern recognition, and machine learning, learning how to extract meaningful insights from visual data. Furthermore, hands on activities and real world applications will enhance my technical skills in utilizing advanced algorithms and tools commonly employed in the field. This workshop also fosters problem solving and analytical abilities, equipping me with the expertise to address complex challenges in industries such as artificial intelligence, healthcare, robotics, and more.',
   },
 ];
 

@@ -9,7 +9,7 @@
   isolation: isolate;
 }
 
-/* Balanced twilight scrim over bgq.jpg — preserves original artwork while ensuring WCAG contrast */
+/* Balanced twilight scrim over bgq.jpg, preserving contrast */
 .app-backdrop-overlay {
   position: fixed;
   inset: 0;
