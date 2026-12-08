@@ -61,35 +61,34 @@ const Blog = () => {
           <div
             key={index}
             className={`card ${activeCard === index ? "active" : ""}`}
+            role="button"
+            tabIndex={0}
+            aria-pressed={activeCard === index}
+            aria-label={`${activeCard === index ? "Balik ke depan" : "Lihat penjelasan"}: ${card.title}`}
             onClick={() => handleCardClick(index)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                handleCardClick(index);
+              }
+            }}
           >
-            <img src={card.image} alt={card.title} className="card-image" />
-            <div className="card-content">
-
-              <h2 className="card-title">{card.title}</h2>
-              <p className="card-text">{card.text}</p>
-
+            <div className="card-inner">
+              <div className="card-face card-front" aria-hidden={activeCard === index}>
+                <img src={card.image} alt={card.title} className="card-image" />
+                <div className="card-content">
+                  <h2 className="card-title">{card.title}</h2>
+                  <p className="card-text">{card.text}</p>
+                </div>
+              </div>
+              <div className="card-face card-back" aria-hidden={activeCard !== index}>
+                <h2 className="card-title">{card.title}</h2>
+                <p className="card-back-text">{card.expandedText}</p>
+              </div>
             </div>
           </div>
         ))}
       </div>
-
-      {activeCard !== null && (
-        <div className="expanded-card">
-          <div className="expanded-card-content">
-
-            <h2>{cardData[activeCard].title}</h2>
-            <p>{cardData[activeCard].expandedText}</p>
-            <button
-              onClick={() => setActiveCard(null)}
-              className="close-button"
-            >
-              Close
-            </button>
-
-          </div>
-        </div>
-      )}
       <p className="coming-soon">And soon, many more adventures...</p>
     </div>
   );

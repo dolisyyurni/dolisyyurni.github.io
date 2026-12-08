@@ -184,7 +184,7 @@ img, iframe, video {
   .portfolio-video iframe { height: auto; aspect-ratio: 16 / 9; }
   .projects-section { padding: clamp(1.25rem, 4vw, 2.5rem); }
 
-  .blog-container { padding: clamp(1.25rem, 5vw, 3rem); }
+  .blog-container { padding: clamp(1.25rem, 5vw, 3rem) clamp(1.25rem, 5vw, 3rem) 1rem; }
   .blog-title { font-size: clamp(1.8rem, 5vw, 3rem); }
   .card-container { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
 
