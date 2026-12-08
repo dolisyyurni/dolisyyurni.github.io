@@ -220,16 +220,12 @@ img, iframe, video {
 
   .profile-photo { order: -2; }
   .hero-text { order: -1; }
-  .hero-spotify-buttons { order: 0; width: 100%; }
   .hero-title { margin: 16px 0 .75rem; }
   .hero-description { text-align: center; line-height: 1.55; }
   .hero-buttons { width: 100%; flex-direction: row; flex-wrap: nowrap; gap: .5rem; }
   .hero-button { flex: 1 1 0; width: auto; white-space: nowrap; margin: 0; padding: .75rem clamp(.65rem, 3vw, 1rem); font-size: clamp(.8rem, 3.5vw, 1rem); }
   .hero-image-container { width: 100%; }
   .profile-photo { width: clamp(150px, 48vw, 230px); height: auto; }
-  .hero-spotify-buttons a { width: auto; max-width: 100%; }
-  .hero-spotify-buttons { width: 100%; }
-  .hero-spotify-buttons a { display: block; box-sizing: border-box; width: calc((100% - .5rem) / 2); margin: 0 auto; padding: .75rem clamp(.65rem, 3vw, 1rem); font-size: clamp(.8rem, 3.5vw, 1rem); }
   .hero .social-links { position: fixed; right: 8px; top: 50%; transform: translateY(-50%); flex-direction: column; justify-content: center; gap: .8rem; z-index: 1000; }
   .hero .social-icon { font-size: 20px; }
 

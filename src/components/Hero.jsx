@@ -41,9 +41,6 @@ const Hero = () => {
         </div>
         <div className="hero-image-container">
           <img src={dolisyImage} alt="Dolisy Yurni" className="profile-photo" />
-          <div className="hero-spotify-buttons">
-            <a href="https://open.spotify.com/playlist/4mNaDuji6cZuqeHXpSn0bg?si=Ab_EF5BlSPSr7wzOgQHKoQ&pi=-aNNtxvkSYGcP " target="_blank" rel="noopener noreferrer">Vibing</a>
-          </div>
         </div>
         <div className="social-links">
           <a

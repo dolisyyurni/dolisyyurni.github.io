@@ -155,28 +155,6 @@ header {
     border-radius: 50%;
 }
 
-/* style for spotify button */
-.hero-spotify-buttons a {
-    display: block;
-    box-sizing: border-box;
-    padding: 12px 30px;
-    background-color: #7569BF;
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 12px;
-    transition: background-color 0.3s;
-    width: 100%;
-    text-align: center;
-}
-
-/* button hover */
-.hero-spotify-buttons a:hover {
-    background-color: #6a1b9a;
-}
-
-
-
 .hero-button {
     flex: 0 0 25vw;
     box-sizing: border-box;
@@ -331,12 +309,6 @@ header {
         height: auto;
     border-radius: 50%;
         margin-bottom: 20px;
-    }
-
-    .hero-spotify-buttons a {
-        width: 80%;
-        text-align: center;
-        margin-bottom: 10px;
     }
 
     .social-links {
