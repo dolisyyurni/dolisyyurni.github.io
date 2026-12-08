@@ -210,6 +210,8 @@ img, iframe, video {
     text-align: center;
   }
 
+  .hero-image-container { order: -1; }
+
   .hero-text {
     align-items: center;
     max-width: 100%;

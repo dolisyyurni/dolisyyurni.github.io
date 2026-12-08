@@ -149,6 +149,9 @@ header {
     height: 350px;
     display: block;
     margin-bottom: 10px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 /* style for spotify button */
@@ -316,7 +319,7 @@ header {
     .profile-photo {
         width: 80%;
         height: auto;
-        border-radius: 20%;
+    border-radius: 50%;
         margin-bottom: 20px;
     }
 
