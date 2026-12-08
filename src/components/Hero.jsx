@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { animated, useSpring } from "@react-spring/web";
 import { FaArrowRight, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
-import dolisyImage from "./img/dolisyy.png";
+import dolisyImage from "./img/dofy.jpg";
 import "./Hero.css";
 
 const Hero = () => {
