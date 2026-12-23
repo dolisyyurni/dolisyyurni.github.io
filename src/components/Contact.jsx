@@ -63,7 +63,7 @@ const Contact = () => {
     topic: "Collaboration",
     message: "",
   });
-  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [status, setStatus] = useState("idle");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -124,7 +124,6 @@ const Contact = () => {
   return (
     <div className="contact-container">
       <div className="contact-grid">
-        {/* Left: Direct Professional Information */}
         <Reveal variant="fade-up" className="contact-info-column">
           <span className="editorial-kicker">05 / Get in Touch</span>
           <h2 className="contact-heading">
@@ -132,7 +131,7 @@ const Contact = () => {
           </h2>
           <p className="contact-lead">
             Whether you&apos;re hiring for an internship, looking for a thoughtful web
-            developer to collaborate with, or simply want to discuss an idea — my inbox
+            developer to collaborate with, or simply want to discuss an idea, my inbox
             is always open.
           </p>
 

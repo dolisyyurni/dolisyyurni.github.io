@@ -232,11 +232,10 @@ const Portfolio = () => {
           </h2>
         </div>
         <p className="editorial-lead">
-          Live web products, exhibited game art, and curated visual design work.
+          Live web projects and curated visual design work.
         </p>
       </Reveal>
 
-      {/* Live Preview Projects: Degan Check & Midnight RKU 2.01 */}
       <div className="live-projects-stack">
         {LIVE_PROJECTS.map((project) => (
           <LiveProjectRow
@@ -287,8 +286,8 @@ const Portfolio = () => {
               Poster Design Archive
             </h3>
           </div>
-          <p className="poster-hint">
-            Swipe or use controls to browse; click the active poster to inspect full scale.
+          <p className="poster-hint align-right">
+            Made by hand in Figma, Canva, and Ibis Paint X for university events and competitions.
           </p>
         </Reveal>
 

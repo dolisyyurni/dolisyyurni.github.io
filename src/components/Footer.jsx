@@ -10,7 +10,7 @@ const Footer = () => {
 
   return (
     <footer className="footer">
-      {/* Subtle dark-ink walking cat along the top hairline */}
+
       <div className="footer-cat-track" aria-hidden="true">
         <div className="footer-cat-walker">
           <svg
