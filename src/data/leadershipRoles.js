@@ -1,10 +1,3 @@
-/**
- * Leadership & Volunteer Experience Data (synced from CV, concise copy)
- * --------------------------------------------------------------------------
- * Add photos inside public/img/leadership/ and set `photo` below.
- * Optional `photoPosition` controls CSS object-position (e.g. "center 68%").
- */
-
 export const LEADERSHIP_ROLES = [
   {
     id: "ssmi-rst",

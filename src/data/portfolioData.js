@@ -1,7 +1,3 @@
-/**
- * Portfolio Projects & Toolkit Data (synced from CV, concise copy)
- */
-
 export const LIVE_PROJECTS = [
   {
     id: "degan-check",

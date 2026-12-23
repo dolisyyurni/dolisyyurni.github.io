@@ -2,9 +2,6 @@ import PropTypes from "prop-types";
 import { useInView } from "../hooks/useScrollReveal";
 import "./Reveal.css";
 
-/**
- * Scroll-triggered reveal wrapper with GPU-accelerated motion variants.
- */
 const Reveal = ({
   children,
   variant = "fade-up",

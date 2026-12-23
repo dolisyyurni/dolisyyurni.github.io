@@ -43,7 +43,6 @@ const Timeline = () => {
     scrollToCard(activeIndex === total - 1 ? 0 : activeIndex + 1);
   }, [activeIndex, total, scrollToCard]);
 
-  // Keep activeIndex synced when user scrolls/swipes the horizontal track manually
   useEffect(() => {
     const viewport = trackViewportRef.current;
     if (!viewport) return;
@@ -124,7 +123,7 @@ const Timeline = () => {
 
         <div className="lt-head-right">
           <p className="editorial-lead">
-            Key campus, creative, and community roles — slide sideways to browse.
+            Key campus roles slide sideways browse.
           </p>
 
           <div className="lt-controls" aria-label="Timeline navigation controls">
@@ -154,7 +153,6 @@ const Timeline = () => {
         </div>
       </Reveal>
 
-      {/* Animated Horizontal Spine Rail */}
       <Reveal variant="fade-left" delay={60} className="lt-rail-wrap">
         <div className="lt-rail" role="tablist" aria-label="Leadership timeline periods">
           <div className="lt-rail-line" aria-hidden="true">
@@ -188,7 +186,6 @@ const Timeline = () => {
         </div>
       </Reveal>
 
-      {/* Horizontal Sliding Card Track */}
       <Reveal variant="fade-left" delay={140} className="lt-track-outer">
         <div
           ref={trackViewportRef}
@@ -214,7 +211,7 @@ const Timeline = () => {
                     if (!isActive) scrollToCard(idx);
                   }}
                 >
-                  {/* Photo Slot / Editorial Frame */}
+
                   <div className={`lt-photo-frame ${item.photo ? "has-photo" : "is-placeholder"}`}>
                     {item.photo ? (
                       <img
@@ -242,7 +239,6 @@ const Timeline = () => {
                     <span className="lt-photo-period">{item.period}</span>
                   </div>
 
-                  {/* Role Details */}
                   <div className="lt-card-body">
                     <div className="lt-card-meta">
                       <span className="lt-category-tag">{item.category}</span>
@@ -285,10 +281,6 @@ const Timeline = () => {
           </div>
         </div>
       </Reveal>
-
-      <div className="lt-footer-hint">
-        <span>Drag, swipe, or click the years above to move along the timeline.</span>
-      </div>
     </div>
   );
 };
