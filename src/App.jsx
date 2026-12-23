@@ -1,6 +1,4 @@
-import bgImage from "./assets/bgq.jpg";
 import AboutMe from "./components/AboutMe";
-import Blog from "./components/Blog";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
@@ -12,13 +10,8 @@ import "./App.css";
 function App() {
   return (
     <div className="app-shell">
-      <div
-        className="app-background-image"
-        style={{ backgroundImage: `url(${bgImage})` }}
-        aria-hidden="true"
-      />
+      <div className="app-paper-grain" aria-hidden="true" />
       <LoadingScreen />
-      <div className="app-backdrop-overlay" aria-hidden="true" />
 
       <Header />
 
@@ -26,16 +19,16 @@ function App() {
         <section id="home" className="page-section home-section">
           <Hero />
         </section>
-        <section id="aboutme" className="page-section">
+
+        <section id="leadership" className="page-section page-section--alt">
           <AboutMe />
         </section>
+
         <section id="portfolio" className="page-section">
           <Portfolio />
         </section>
-        <section id="blog" className="page-section">
-          <Blog />
-        </section>
-        <section id="contact" className="page-section">
+
+        <section id="contact" className="page-section page-section--alt">
           <Contact />
         </section>
       </main>

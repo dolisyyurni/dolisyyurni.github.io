@@ -1,15 +1,14 @@
 .certifications-section {
   width: 100%;
-  padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
   border-top: 1px solid var(--rule-hairline);
-  border-bottom: 1px solid var(--rule-hairline);
 }
 
 .certification-spread {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   align-items: center;
-  gap: clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(1.75rem, 4.5vw, 3.5rem);
 }
 
 .certification-media {
@@ -17,8 +16,9 @@
   border-radius: var(--radius-md);
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  border: 1px solid var(--rule-hairline);
-  background: var(--surface-panel);
+  border: 1px solid var(--rule-medium);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-soft);
 }
 
 .certification-thumb {
@@ -26,7 +26,7 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.55s var(--ease-editorial);
+  transition: transform 0.6s var(--ease-editorial);
 }
 
 .certification-spread:hover .certification-thumb {
@@ -41,11 +41,12 @@
 
 .certification-title {
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-size: clamp(1.7rem, 3.1vw, 2.4rem);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   color: var(--ink-primary);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .certification-title em {
@@ -56,9 +57,9 @@
 
 .certification-issuer {
   font-size: 0.97rem;
-  line-height: 1.68;
+  line-height: 1.72;
   color: var(--ink-secondary);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.65rem;
   max-width: 48ch;
 }
 
@@ -66,7 +67,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.1rem 1.35rem;
 }
 
 .cert-verified {
@@ -74,8 +75,13 @@
   align-items: center;
   gap: 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--highlight-amber);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-sage);
+  background: var(--accent-sage-soft);
+  border: 1px solid var(--accent-sage-border);
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
 }
 
 .certification-cta {
@@ -83,9 +89,9 @@
   align-items: center;
   gap: 0.55rem;
   padding: 0.72rem 1.35rem;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--accent-ink);
   background-color: var(--ink-primary);

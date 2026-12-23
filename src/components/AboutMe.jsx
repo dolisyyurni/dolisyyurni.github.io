@@ -5,7 +5,7 @@ import "./AboutMe.css";
 const AboutMe = () => {
   return (
     <div className="about-me-container">
-      <div className="education-section">
+      <div className="leadership-section">
         <Timeline />
       </div>
 

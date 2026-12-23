@@ -1,273 +1,289 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  FaAward,
+  FaArrowLeft,
+  FaArrowRight,
+  FaCamera,
   FaExternalLinkAlt,
-  FaMedal,
-  FaSchool,
-  FaTrophy,
-  FaUniversity,
+  FaMapMarkerAlt,
 } from "react-icons/fa";
+import { LEADERSHIP_ROLES } from "../data/leadershipRoles";
 import Reveal from "./Reveal";
 import "./Timeline.css";
 
-const TIMELINE_DATA = [
-  {
-    id: "jhs",
-    period: "2018 to 2021",
-    yearBadge: "2018",
-    level: "Junior High School",
-    title: "Sugar Group Junior High School",
-    summary:
-      "Built strong analytical foundations through national and international mathematics and science olympiads.",
-    Icon: FaSchool,
-    achievements: [
-      {
-        text: "American Mathematic Olympiad 2018 Participation",
-        link: "https://drive.google.com/file/d/1Tda8wlb5kJdXHE6AKRFh5tCQ8OddxqhL/view?usp=drive_link",
-        highlight: false,
-      },
-      {
-        text: "Mathematic Olympiad 2020 Participation",
-        link: "https://drive.google.com/file/d/1FmHHLNa0zN3qFW-vG6uBclpmJnH3Xqzz/view?usp=drive_link",
-        highlight: false,
-      },
-      {
-        text: "Indonesian Numeracy and Literacy Olympiad 2021 Participation",
-        link: "https://drive.google.com/file/d/1-ihFlrRTt1NkzyqKSJuZ48vslNkKwkFn/view?usp=drive_link",
-        highlight: false,
-      },
-      {
-        text: "Indonesian Science Competition 2021 Participation",
-        link: "https://drive.google.com/file/d/1fmQjL-I6KedwYBlf6hcqQwDXPSM24Z6n/view?usp=drive_link",
-        highlight: false,
-      },
-    ],
-  },
-  {
-    id: "shs",
-    period: "2021 to 2024",
-    yearBadge: "2021",
-    level: "Senior High School",
-    title: "Kibang 1 Senior High School",
-    summary:
-      "Expanded into competitive science, scouting leadership, and visual design, earning multiple 1st place titles.",
-    Icon: FaAward,
-    achievements: [
-      {
-        text: "First Place in Science Olympiad 2022",
-        link: "https://drive.google.com/file/d/1lQgbbMole330kAHEsiLR_ug8_IQdjnUu/view?usp=drive_link",
-        highlight: true,
-        tag: "1st Place",
-      },
-      {
-        text: "First Place in Scouting Olympiad 2023",
-        link: "https://drive.google.com/file/d/1lMzAwpDN-Fn4FH5wzMuy3xJsQvNpHx0B/view?usp=drive_link",
-        highlight: true,
-        tag: "1st Place",
-      },
-      {
-        text: "First Place in Design Poster GenRe Competition 2023",
-        link: "https://drive.google.com/file/d/1lMfsHtSWrEi4MspVtw5rUVgzgRVncvem/view?usp=drive_link",
-        highlight: true,
-        tag: "1st Place",
-      },
-      {
-        text: "Olimpiade Update Mini Competition 2021 Participation",
-        link: "https://drive.google.com/file/d/1Ul8QddT_MLvpgeGJ9GPtTcGag_U6qdGd/view?usp=drive_link",
-        highlight: false,
-      },
-      {
-        text: "Jenius Science Olympiad 2022 Participation",
-        link: "https://drive.google.com/file/d/1aqsgTaaDykEhRR8Rg174aBFfV1v02FEN/view?usp=drive_link",
-        highlight: false,
-      },
-      {
-        text: "Bima Science Competition 2022 Participation",
-        link: "https://drive.google.com/file/d/1N6UnYbDG0tMYsCbusHoRI1K-7Qqpu4XQ/view?usp=drive_link",
-        highlight: false,
-      },
-    ],
-  },
-  {
-    id: "uni",
-    period: "2024 to Present",
-    yearBadge: "2024",
-    level: "Undergraduate · Computer Science",
-    title: "IPB University",
-    summary:
-      "Pursuing Computer Science while contributing to impactful student initiatives and technology projects.",
-    Icon: FaUniversity,
-    achievements: [
-      {
-        text: "Best 'Hope in Action' Project Salam Al-Hurriyyah 2024",
-        link: "https://drive.google.com/file/d/1mJvyF58NFiY25KYCxh5t9yqyiy3FtEuV/view?usp=drive_link",
-        highlight: true,
-        tag: "Best Project",
-      },
-    ],
-  },
-];
-
 const Timeline = () => {
-  const [selectedEra, setSelectedEra] = useState("all");
-  const [spineProgress, setSpineProgress] = useState(0);
-  const trackRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const trackViewportRef = useRef(null);
+  const cardRefs = useRef([]);
+  const pointerStartX = useRef(null);
 
-  const visibleItems =
-    selectedEra === "all"
-      ? TIMELINE_DATA
-      : TIMELINE_DATA.filter((item) => item.id === selectedEra);
+  const total = LEADERSHIP_ROLES.length;
 
+  const scrollToCard = useCallback((index) => {
+    const clamped = Math.max(0, Math.min(total - 1, index));
+    setActiveIndex(clamped);
+
+    const viewport = trackViewportRef.current;
+    const targetCard = cardRefs.current[clamped];
+    if (!viewport || !targetCard) return;
+
+    const targetLeft =
+      targetCard.offsetLeft - viewport.offsetLeft - (viewport.clientWidth - targetCard.clientWidth) / 2;
+
+    viewport.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: "smooth",
+    });
+  }, [total]);
+
+  const handlePrev = useCallback(() => {
+    scrollToCard(activeIndex === 0 ? total - 1 : activeIndex - 1);
+  }, [activeIndex, total, scrollToCard]);
+
+  const handleNext = useCallback(() => {
+    scrollToCard(activeIndex === total - 1 ? 0 : activeIndex + 1);
+  }, [activeIndex, total, scrollToCard]);
+
+  // Keep activeIndex synced when user scrolls/swipes the horizontal track manually
   useEffect(() => {
+    const viewport = trackViewportRef.current;
+    if (!viewport) return;
+
     let rafId = null;
 
-    const updateProgress = () => {
+    const syncActive = () => {
       rafId = null;
-      const el = trackRef.current;
-      if (!el) return;
+      const viewportCenter = viewport.scrollLeft + viewport.clientWidth / 2;
+      let closestIdx = 0;
+      let closestDist = Infinity;
 
-      const rect = el.getBoundingClientRect();
-      const viewportMid = window.innerHeight * 0.65;
-      const raw = (viewportMid - rect.top) / Math.max(rect.height, 1);
-      setSpineProgress(Math.min(1, Math.max(0, raw)));
+      cardRefs.current.forEach((card, idx) => {
+        if (!card) return;
+        const cardCenter = card.offsetLeft - viewport.offsetLeft + card.clientWidth / 2;
+        const dist = Math.abs(cardCenter - viewportCenter);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIdx = idx;
+        }
+      });
+
+      setActiveIndex(closestIdx);
     };
 
     const onScroll = () => {
       if (rafId === null) {
-        rafId = requestAnimationFrame(updateProgress);
+        rafId = requestAnimationFrame(syncActive);
       }
     };
 
-    updateProgress();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    viewport.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      viewport.removeEventListener("scroll", onScroll);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
-  }, [selectedEra]);
+  }, []);
+
+  const handleKeyDown = (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      handlePrev();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      handleNext();
+    }
+  };
+
+  const handlePointerDown = (event) => {
+    pointerStartX.current = event.clientX;
+  };
+
+  const handlePointerUp = (event) => {
+    if (pointerStartX.current === null) return;
+    const delta = event.clientX - pointerStartX.current;
+    pointerStartX.current = null;
+    if (Math.abs(delta) > 55) {
+      if (delta < 0 && activeIndex < total - 1) scrollToCard(activeIndex + 1);
+      else if (delta > 0 && activeIndex > 0) scrollToCard(activeIndex - 1);
+    }
+  };
+
+  const progressRatio = total > 1 ? activeIndex / (total - 1) : 1;
 
   return (
-    <div className="timeline-wrapper">
+    <div
+      className="leadership-timeline"
+      onKeyDown={handleKeyDown}
+      aria-labelledby="leadership-heading"
+    >
       <Reveal variant="fade-up" className="editorial-section-head">
         <div>
-          <span className="editorial-kicker">01 / Academic Record</span>
-          <h2 className="editorial-title">
-            Education <em>Timeline</em>
+          <span className="editorial-kicker">01 / Leadership &amp; Experience</span>
+          <h2 id="leadership-heading" className="editorial-title">
+            Leadership <em>Roles</em>
           </h2>
         </div>
-        <p className="editorial-lead">
-          From olympiad foundations to Computer Science at IPB University. Select any period or
-          certificate below to inspect verified records.
-        </p>
-      </Reveal>
 
-      <Reveal
-        variant="fade-up"
-        delay={80}
-        className="timeline-filter-bar"
-        role="tablist"
-        aria-label="Filter education milestones"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={selectedEra === "all"}
-          className={`timeline-filter-btn ${selectedEra === "all" ? "is-active" : ""}`}
-          onClick={() => setSelectedEra("all")}
-        >
-          All Periods
-        </button>
-        {TIMELINE_DATA.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={selectedEra === item.id}
-            className={`timeline-filter-btn ${selectedEra === item.id ? "is-active" : ""}`}
-            onClick={() => setSelectedEra(item.id)}
-          >
-            <span className="filter-year">{item.yearBadge}</span>
-            <span>
-              {item.id === "jhs" ? "Junior High" : item.id === "shs" ? "Senior High" : "IPB Univ"}
+        <div className="lt-head-right">
+          <p className="editorial-lead">
+            A horizontal chronicle of communities, teams, and initiatives I&apos;ve
+            helped lead. Browse across the timeline to explore each chapter.
+          </p>
+
+          <div className="lt-controls" aria-label="Timeline navigation controls">
+            <span className="lt-counter">
+              <strong>{String(activeIndex + 1).padStart(2, "0")}</strong> /{" "}
+              {String(total).padStart(2, "0")}
             </span>
-          </button>
-        ))}
+            <div className="lt-arrow-group">
+              <button
+                type="button"
+                className="lt-arrow-btn"
+                onClick={handlePrev}
+                aria-label="Previous leadership role"
+              >
+                <FaArrowLeft aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="lt-arrow-btn"
+                onClick={handleNext}
+                aria-label="Next leadership role"
+              >
+                <FaArrowRight aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
       </Reveal>
 
-      <div
-        className={`new-timeline ${selectedEra !== "all" ? "is-single" : ""}`}
-        ref={trackRef}
-      >
-        <div className="timeline-spine-track" aria-hidden="true">
-          <div
-            className="timeline-spine-fill"
-            style={{ transform: `scaleY(${spineProgress})` }}
-          />
-        </div>
+      {/* Animated Horizontal Spine Rail */}
+      <Reveal variant="fade-left" delay={60} className="lt-rail-wrap">
+        <div className="lt-rail" role="tablist" aria-label="Leadership timeline periods">
+          <div className="lt-rail-line" aria-hidden="true">
+            <div
+              className="lt-rail-progress"
+              style={{ transform: `scaleX(${progressRatio})` }}
+            />
+          </div>
 
-        {visibleItems.map((item, index) => {
-          const IconComponent = item.Icon;
-          const isEven = index % 2 === 1;
-          const cardVariant =
-            selectedEra !== "all" ? "fade-up" : isEven ? "fade-left" : "fade-right";
+          {LEADERSHIP_ROLES.map((item, idx) => {
+            const isActive = idx === activeIndex;
+            const isPassed = idx <= activeIndex;
 
-          return (
-            <article
-              key={item.id}
-              className={`timeline-row ${isEven ? "is-right" : "is-left"}`}
-            >
-              <div className="timeline-node" aria-hidden="true">
-                <div className="timeline-node-core">
-                  <IconComponent />
-                </div>
-              </div>
-
-              <Reveal
-                variant={cardVariant}
-                delay={index * 90}
-                className="timeline-card"
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`lt-rail-step ${isActive ? "is-active" : ""} ${
+                  isPassed ? "is-passed" : ""
+                }`}
+                onClick={() => scrollToCard(idx)}
               >
-                <div className="timeline-card-meta">
-                  <span className="timeline-period">{item.period}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="timeline-level">{item.level}</span>
-                </div>
+                <span className="lt-rail-year">{item.year}</span>
+                <span className="lt-rail-dot" aria-hidden="true" />
+                <span className="lt-rail-label">{item.category}</span>
+              </button>
+            );
+          })}
+        </div>
+      </Reveal>
 
-                <h3 className="timeline-card-title">{item.title}</h3>
-                <p className="timeline-card-summary">{item.summary}</p>
+      {/* Horizontal Sliding Card Track */}
+      <Reveal variant="fade-left" delay={140} className="lt-track-outer">
+        <div
+          ref={trackViewportRef}
+          className="lt-track-viewport"
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          tabIndex={0}
+          aria-label="Leadership role cards — swipe or use arrow keys to browse"
+        >
+          <div className="lt-track">
+            {LEADERSHIP_ROLES.map((item, idx) => {
+              const isActive = idx === activeIndex;
 
-                <div className="timeline-achievements-header">
-                  <span>Verified Achievements</span>
-                  <span>{String(item.achievements.length).padStart(2, "0")}</span>
-                </div>
+              return (
+                <article
+                  key={item.id}
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
+                  className={`lt-card ${isActive ? "is-active" : ""}`}
+                  style={{ "--slide-delay": `${idx * 75}ms` }}
+                  onClick={() => {
+                    if (!isActive) scrollToCard(idx);
+                  }}
+                >
+                  {/* Photo Slot / Editorial Frame */}
+                  <div className={`lt-photo-frame ${item.photo ? "has-photo" : "is-placeholder"}`}>
+                    {item.photo ? (
+                      <img
+                        src={item.photo}
+                        alt={item.photoAlt || `${item.role} at ${item.organization}`}
+                        className="lt-photo-img"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="lt-photo-placeholder">
+                        <span className="lt-placeholder-icon" aria-hidden="true">
+                          <FaCamera />
+                        </span>
+                        <span className="lt-placeholder-title">Role Photo Slot</span>
+                        <span className="lt-placeholder-path">{item.photoHint}</span>
+                      </div>
+                    )}
 
-                <ul className="timeline-achievements">
-                  {item.achievements.map((ach, i) => (
-                    <li key={i}>
+                    <span className="lt-photo-index">{item.index}</span>
+                    <span className="lt-photo-period">{item.period}</span>
+                  </div>
+
+                  {/* Role Details */}
+                  <div className="lt-card-body">
+                    <div className="lt-card-meta">
+                      <span className="lt-category-tag">{item.category}</span>
+                      {item.location && (
+                        <span className="lt-location">
+                          <FaMapMarkerAlt aria-hidden="true" />
+                          <span>{item.location}</span>
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="lt-role-title">{item.role}</h3>
+                    <p className="lt-org-name">{item.organization}</p>
+                    <p className="lt-summary">{item.summary}</p>
+
+                    {item.highlights && item.highlights.length > 0 && (
+                      <ul className="lt-highlights">
+                        {item.highlights.map((point, i) => (
+                          <li key={i}>{point}</li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {item.link && (
                       <a
-                        href={ach.link}
+                        href={item.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`achievement-link ${ach.highlight ? "is-highlight" : ""}`}
+                        className="lt-card-link"
+                        onClick={(e) => e.stopPropagation()}
                       >
-                        <span className="achievement-icon" aria-hidden="true">
-                          {ach.highlight ? <FaTrophy /> : <FaMedal />}
-                        </span>
-                        <span className="achievement-text">
-                          <span>{ach.text}</span>
-                          {ach.tag && <span className="achievement-tag">{ach.tag}</span>}
-                        </span>
-                        <FaExternalLinkAlt className="achievement-ext" aria-hidden="true" />
+                        <span>{item.linkLabel || "View Documentation"}</span>
+                        <FaExternalLinkAlt aria-hidden="true" />
                       </a>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            </article>
-          );
-        })}
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </Reveal>
+
+      <div className="lt-footer-hint">
+        <span>Drag, swipe, or click the years above to move along the timeline.</span>
       </div>
     </div>
   );

@@ -4,9 +4,8 @@ import "./Header.css";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home" },
-  { id: "aboutme", label: "About" },
+  { id: "leadership", label: "Leadership" },
   { id: "portfolio", label: "Portfolio" },
-  { id: "blog", label: "Journal" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -18,7 +17,7 @@ const Header = () => {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 28);
+      setScrolled(window.scrollY > 24);
       const nearBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
       if (nearBottom) {
@@ -41,7 +40,7 @@ const Header = () => {
           setActiveSection(visible.target.id);
         }
       },
-      { threshold: [0.15, 0.35, 0.6], rootMargin: "-70px 0px -25% 0px" }
+      { threshold: [0.15, 0.35, 0.6], rootMargin: "-72px 0px -28% 0px" }
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -68,7 +67,8 @@ const Header = () => {
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <div className="header-inner">
           <a href="#home" className="brand-mark" aria-label="Dolisy Yurni Home">
-            Dolisy Yurni
+            <span className="brand-dot" aria-hidden="true" />
+            <span>Dolisy Yurni</span>
           </a>
 
           <nav className="desktop-nav" aria-label="Primary Navigation">
@@ -108,7 +108,7 @@ const Header = () => {
         >
           <ul>
             {NAV_ITEMS.map(({ id, label }, idx) => (
-              <li key={id} style={{ "--item-index": idx }}>
+              <li key={id}>
                 <a
                   href={`#${id}`}
                   className={`mobile-nav-link ${activeSection === id ? "is-active" : ""}`}

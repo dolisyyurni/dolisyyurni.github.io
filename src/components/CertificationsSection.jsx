@@ -19,10 +19,10 @@ const CertificationsSection = () => {
         <div className="certification-body">
           <span className="editorial-kicker">02 / Credential · 2025</span>
           <h2 id="certifications-heading" className="certification-title">
-            Career Essentials <em>Certificate</em>
+            Career Essentials in <em>Cybersecurity</em>
           </h2>
           <p className="certification-issuer">
-            Issued by Microsoft &amp; LinkedIn Learning, with foundational mastery in threat
+            Issued by Microsoft &amp; LinkedIn Learning, covering foundational threat
             landscape analysis, security hygiene, and network defense principles.
           </p>
 
@@ -38,7 +38,7 @@ const CertificationsSection = () => {
               rel="noopener noreferrer"
               className="certification-cta"
             >
-              <span>Inspect Certificate</span>
+              <span>Verify Certificate</span>
               <FaExternalLinkAlt aria-hidden="true" />
             </a>
           </div>

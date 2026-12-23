@@ -1,4 +1,4 @@
-import { FaArrowUp, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { FaArrowUp, FaEnvelope, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import "./Footer.css";
 
 const Footer = () => {
@@ -10,7 +10,7 @@ const Footer = () => {
 
   return (
     <footer className="footer">
-      {/* Small walking cat animation along the top footer border */}
+      {/* Subtle dark-ink walking cat along the top hairline */}
       <div className="footer-cat-track" aria-hidden="true">
         <div className="footer-cat-walker">
           <svg
@@ -25,7 +25,7 @@ const Footer = () => {
               className="cat-tail"
               d="M11 18 C6 17, 3 12, 5 7 C6 5, 8 6, 7.5 8.5 C6.5 11.5, 8.5 14.5, 12 15.5"
               stroke="currentColor"
-              strokeWidth="2.6"
+              strokeWidth="2.4"
               strokeLinecap="round"
             />
             <line
@@ -35,8 +35,8 @@ const Footer = () => {
               x2="12"
               y2="30"
               stroke="currentColor"
-              strokeOpacity="0.72"
-              strokeWidth="2.5"
+              strokeOpacity="0.6"
+              strokeWidth="2.4"
               strokeLinecap="round"
             />
             <line
@@ -46,8 +46,8 @@ const Footer = () => {
               x2="30"
               y2="30"
               stroke="currentColor"
-              strokeOpacity="0.72"
-              strokeWidth="2.5"
+              strokeOpacity="0.6"
+              strokeWidth="2.4"
               strokeLinecap="round"
             />
             <g className="cat-body-group">
@@ -55,7 +55,7 @@ const Footer = () => {
               <circle cx="32.5" cy="12" r="5.3" fill="currentColor" />
               <polygon points="28.5,8.5 29.8,3.2 33,7.3" fill="currentColor" />
               <polygon points="32.5,7.2 35.8,3.2 36.8,8.5" fill="currentColor" />
-              <circle cx="34.8" cy="11.3" r="0.95" fill="#6949a6" />
+              <circle cx="34.8" cy="11.3" r="0.95" fill="#f7f3ec" />
             </g>
             <line
               className="cat-leg cat-leg--back-near"
@@ -64,7 +64,7 @@ const Footer = () => {
               x2="17"
               y2="30"
               stroke="currentColor"
-              strokeWidth="2.7"
+              strokeWidth="2.6"
               strokeLinecap="round"
             />
             <line
@@ -74,7 +74,7 @@ const Footer = () => {
               x2="25.5"
               y2="30"
               stroke="currentColor"
-              strokeWidth="2.7"
+              strokeWidth="2.6"
               strokeLinecap="round"
             />
           </svg>
@@ -84,15 +84,25 @@ const Footer = () => {
       <div className="footer-content">
         <div className="footer-top">
           <div className="footer-brand">
-            <span className="footer-logo">Dolisy Yurni</span>
+            <span className="footer-logo">
+              <span className="brand-dot" aria-hidden="true" />
+              Dolisy Yurni
+            </span>
             <p className="footer-description">
-              Passionate developer focused on building user centric solutions. Let&apos;s connect
-              and collaborate on thoughtful projects.
+              Computer Science student at IPB University crafting clean web
+              applications and expressive visual work. Always open to thoughtful
+              collaboration.
             </p>
           </div>
 
           <div className="footer-actions">
             <div className="footer-socials">
+              <a
+                href="mailto:yurnidolisy@gmail.com"
+                aria-label="Email Dolisy Yurni"
+              >
+                <FaEnvelope />
+              </a>
               <a
                 href="https://github.com/dolisyyurni"
                 target="_blank"
@@ -102,7 +112,7 @@ const Footer = () => {
                 <FaGithub />
               </a>
               <a
-                href="https://ipb.link/linkedin-dolisy"
+                href="https://www.linkedin.com/in/dolisy-febriani-yurni/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -120,19 +130,20 @@ const Footer = () => {
             </div>
 
             <button type="button" className="back-to-top" onClick={scrollToTop}>
-              <span>Top</span>
+              <span>Back to top</span>
               <FaArrowUp aria-hidden="true" />
             </button>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p className="footer-text">&copy; {year} Dolisy Yurni &middot; All Rights Reserved.</p>
+          <p className="footer-text">
+            &copy; {year} Dolisy Febriani Yurni &middot; Bogor, Indonesia
+          </p>
           <nav className="footer-nav" aria-label="Footer Navigation">
             <a href="#home">Home</a>
-            <a href="#aboutme">About</a>
+            <a href="#leadership">Leadership</a>
             <a href="#portfolio">Portfolio</a>
-            <a href="#blog">Journal</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>

@@ -1,8 +1,22 @@
 import { useState } from "react";
 import { animated, useSpring } from "@react-spring/web";
-import { FaArrowRight, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import {
+  FaArrowDown,
+  FaArrowRight,
+  FaGithub,
+  FaInstagram,
+  FaLinkedin,
+} from "react-icons/fa";
 import dolisyImage from "./img/dofy.jpg";
 import "./Hero.css";
+
+const DISCIPLINES = [
+  "Web Engineering",
+  "Next.js & React",
+  "UI & Visual Design",
+  "Machine Learning",
+  "Creative Problem Solving",
+];
 
 const Hero = () => {
   const [hovered, setHovered] = useState(false);
@@ -10,8 +24,9 @@ const Hero = () => {
   const [tiltStyle, api] = useSpring(() => ({
     rotateX: 0,
     rotateY: 0,
+    rotateZ: -1.6,
     scale: 1,
-    config: { mass: 2, tension: 210, friction: 22 },
+    config: { mass: 2, tension: 210, friction: 24 },
   }));
 
   const handleMouseMove = (event) => {
@@ -19,57 +34,51 @@ const Hero = () => {
     const px = (event.clientX - rect.left) / rect.width - 0.5;
     const py = (event.clientY - rect.top) / rect.height - 0.5;
     api.start({
-      rotateX: -py * 14,
-      rotateY: px * 14,
-      scale: 1.03,
+      rotateX: -py * 8,
+      rotateY: px * 8,
+      rotateZ: 0,
+      scale: 1.02,
     });
   };
 
   const handleMouseLeave = () => {
     setHovered(false);
-    api.start({ rotateX: 0, rotateY: 0, scale: 1 });
+    api.start({ rotateX: 0, rotateY: 0, rotateZ: -1.6, scale: 1 });
   };
 
   return (
     <div className="hero">
       <div className="hero-inner">
         <div className="hero-text">
-          <p className="hero-kicker hero-anim" style={{ "--delay": "80ms" }}>
-            IPB University · Bogor, Indonesia
-          </p>
+          <div className="hero-meta-row hero-anim" style={{ "--delay": "60ms" }}>
+            <span className="hero-status-dot" aria-hidden="true" />
+            <span className="hero-kicker">IPB University · Computer Science</span>
+          </div>
 
-          <h1 className="hero-title hero-anim" style={{ "--delay": "160ms" }}>
-            <span className="hero-greeting">Hello, I&apos;m</span>
-            <span className="hero-name">Dolisy Yurni</span>
+          <h1 className="hero-title hero-anim" style={{ "--delay": "140ms" }}>
+            Designing &amp; building{" "}
+            <em>thoughtful</em> web experiences.
           </h1>
 
-          <p className="hero-role hero-anim" style={{ "--delay": "240ms" }}>
-            Computer Science Student, Web Development &amp; AI
+          <p className="hero-copy hero-anim" style={{ "--delay": "220ms" }}>
+            I&apos;m <strong>Dolisy Febriani Yurni</strong> — an undergraduate
+            Computer Science student based in Bogor, Indonesia. I blend modern
+            full-stack engineering with visual storytelling to turn ideas into
+            warm, practical digital products.
           </p>
 
-          <div className="hero-copy hero-anim" style={{ "--delay": "320ms" }}>
-            <p>
-              I am an undergraduate student at IPB University, Indonesia, pursuing a degree in
-              Computer Science. Passionate in several key areas of technology, including web
-              development, machine learning, and artificial intelligence.
-            </p>
-            <p>
-              Exploring new opportunities and pushing my boundaries led me to pursue higher
-              education in one of the most innovative fields today, technology.
-            </p>
-          </div>
-
-          <div className="hero-actions hero-anim" style={{ "--delay": "400ms" }}>
-            <a href="#aboutme" className="hero-button hero-button--primary">
-              <span>Learn More</span>
+          <div className="hero-actions hero-anim" style={{ "--delay": "300ms" }}>
+            <a href="#portfolio" className="hero-button hero-button--primary">
+              <span>Explore Work</span>
               <FaArrowRight className="btn-arrow" aria-hidden="true" />
             </a>
-            <a href="#portfolio" className="hero-button hero-button--secondary">
-              <span>My Projects</span>
+            <a href="#leadership" className="hero-button hero-button--secondary">
+              <span>Leadership Roles</span>
+              <FaArrowDown className="btn-arrow-down" aria-hidden="true" />
             </a>
           </div>
 
-          <div className="hero-inline-socials hero-anim" style={{ "--delay": "480ms" }}>
+          <div className="hero-socials hero-anim" style={{ "--delay": "380ms" }}>
             <a
               href="https://github.com/dolisyyurni"
               target="_blank"
@@ -81,7 +90,7 @@ const Hero = () => {
               <span>GitHub</span>
             </a>
             <a
-              href="https://ipb.link/linkedin-dolisy"
+              href="https://www.linkedin.com/in/dolisy-febriani-yurni/"
               target="_blank"
               rel="noopener noreferrer"
               className="hero-social-link"
@@ -103,62 +112,49 @@ const Hero = () => {
           </div>
         </div>
 
-        <div className="hero-visual hero-anim" style={{ "--delay": "220ms" }}>
-          <div className="portrait-float-wrap">
-            <animated.div
-              className={`portrait-stage ${hovered ? "is-hovered" : ""}`}
+        <div className="hero-visual hero-anim" style={{ "--delay": "200ms" }}>
+          <div className="editorial-portrait-wrap">
+            <div className="portrait-back-sheet" aria-hidden="true" />
+            <animated.figure
+              className={`portrait-card ${hovered ? "is-hovered" : ""}`}
               onMouseMove={handleMouseMove}
               onMouseEnter={() => setHovered(true)}
               onMouseLeave={handleMouseLeave}
               style={{
                 transform: tiltStyle.rotateX.to(
                   (rx) =>
-                    `perspective(900px) rotateX(${rx}deg) rotateY(${tiltStyle.rotateY.get()}deg) scale(${tiltStyle.scale.get()})`
+                    `perspective(960px) rotateX(${rx}deg) rotateY(${tiltStyle.rotateY.get()}deg) rotateZ(${tiltStyle.rotateZ.get()}deg) scale(${tiltStyle.scale.get()})`
                 ),
               }}
             >
-              <div className="portrait-glow" aria-hidden="true" />
-              <div className="portrait-ring portrait-ring--outer" aria-hidden="true" />
-              <div className="portrait-ring portrait-ring--inner" aria-hidden="true" />
-
-              <div className="portrait-frame">
-                <img src={dolisyImage} alt="Portrait of Dolisy Yurni" className="profile-photo" />
+              <div className="portrait-image-frame">
+                <img
+                  src={dolisyImage}
+                  alt="Portrait of Dolisy Febriani Yurni in IPB University blazer"
+                  className="profile-photo"
+                />
               </div>
-            </animated.div>
+              <figcaption className="portrait-caption">
+                <div>
+                  <span className="portrait-caption-name">Dolisy Yurni</span>
+                  <span className="portrait-caption-sub">Bogor, Indonesia</span>
+                </div>
+                <span className="portrait-caption-badge">CS &apos;24</span>
+              </figcaption>
+            </animated.figure>
           </div>
         </div>
       </div>
 
-      {/* Minimal vertical edge social rail on wide desktop */}
-      <aside className="social-links" aria-label="Social Media Links">
-        <a
-          href="https://github.com/dolisyyurni"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="social-icon"
-          aria-label="GitHub"
-        >
-          <FaGithub />
-        </a>
-        <a
-          href="https://ipb.link/linkedin-dolisy"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="social-icon"
-          aria-label="LinkedIn"
-        >
-          <FaLinkedin />
-        </a>
-        <a
-          href="https://instagram.com/dolisyuu"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="social-icon"
-          aria-label="Instagram"
-        >
-          <FaInstagram />
-        </a>
-      </aside>
+      {/* Editorial Focus Strip */}
+      <div className="hero-discipline-strip hero-anim" style={{ "--delay": "460ms" }}>
+        <span className="discipline-label">Focus</span>
+        <ul className="discipline-list">
+          {DISCIPLINES.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 };
