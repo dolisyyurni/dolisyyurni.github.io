@@ -115,7 +115,7 @@ const Timeline = () => {
     >
       <Reveal variant="fade-up" className="editorial-section-head">
         <div>
-          <span className="editorial-kicker">01 / Leadership &amp; Volunteer</span>
+          <span className="editorial-kicker">Leadership &amp; Volunteer</span>
           <h2 id="leadership-heading" className="editorial-title">
             Leadership <em>Roles</em>
           </h2>

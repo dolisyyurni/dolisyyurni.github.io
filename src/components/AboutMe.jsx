@@ -33,7 +33,7 @@ const AboutMe = () => {
       {/* 02 / Animated Compact Horizontal Toolkit */}
       <section className="skills-section" aria-labelledby="skills-heading">
         <Reveal variant="fade-up" className="skills-head">
-          <span className="editorial-kicker">02 / Capabilities</span>
+          <span className="editorial-kicker">Capabilities</span>
           <h2 id="skills-heading" className="skills-title">Technical &amp; <em>Creative</em> Toolkit</h2>
         </Reveal>
         <Reveal variant="fade-up" className="toolkit-logo-grid">

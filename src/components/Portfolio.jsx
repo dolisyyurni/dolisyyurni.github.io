@@ -226,7 +226,7 @@ const Portfolio = () => {
     <div className="portfolio-container">
       <Reveal variant="fade-up" className="editorial-section-head">
         <div>
-          <span className="editorial-kicker">04 / Selected Works</span>
+          <span className="editorial-kicker">Selected Works</span>
           <h2 className="editorial-title">
             Featured <em>Portfolio</em>
           </h2>
@@ -281,7 +281,7 @@ const Portfolio = () => {
       <section className="portfolio-posters" aria-labelledby="poster-design-heading">
         <Reveal variant="fade-up" className="poster-subhead">
           <div>
-            <span className="portfolio-meta-label">Visual Craft · 06 Selected Posters</span>
+            <span className="portfolio-meta-label">Visual Craft · Selected Posters</span>
             <h3 id="poster-design-heading" className="poster-heading editorial-title">
               Poster Design <em>Archive</em>
             </h3>
