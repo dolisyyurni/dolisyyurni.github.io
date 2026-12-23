@@ -116,7 +116,7 @@ const Timeline = () => {
     >
       <Reveal variant="fade-up" className="editorial-section-head">
         <div>
-          <span className="editorial-kicker">01 / Leadership &amp; Experience</span>
+          <span className="editorial-kicker">01 / Leadership &amp; Volunteer</span>
           <h2 id="leadership-heading" className="editorial-title">
             Leadership <em>Roles</em>
           </h2>
@@ -124,8 +124,8 @@ const Timeline = () => {
 
         <div className="lt-head-right">
           <p className="editorial-lead">
-            A horizontal chronicle of communities, teams, and initiatives I&apos;ve
-            helped lead. Browse across the timeline to explore each chapter.
+            Eight leadership, creative, and community roles across IPB University
+            and Bogor. Slide across the timeline to explore each chapter.
           </p>
 
           <div className="lt-controls" aria-label="Timeline navigation controls">

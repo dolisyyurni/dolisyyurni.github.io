@@ -9,38 +9,10 @@ import {
   FaRedo,
   FaTimes,
 } from "react-icons/fa";
+import { ADDITIONAL_PROJECTS, FEATURED_PROJECT } from "../data/portfolioData";
 import Reveal from "./Reveal";
 import VerticalCarousel from "./VerticalCarousel";
 import "./Portfolio.css";
-
-const DEGAN_LIVE_URL = "https://degan-check.vercel.app/";
-const DEGAN_GITHUB_URL = "https://github.com/dolisyyurni/degan_check";
-
-const DEGAN_STACK = [
-  "Next.js 16",
-  "React 19",
-  "TypeScript",
-  "Sanity CMS",
-  "Clerk Auth",
-  "Zustand",
-  "Cloudinary",
-  "WhatsApp API",
-];
-
-const DEGAN_HIGHLIGHTS = [
-  {
-    label: "Storefront & Auth",
-    detail: "Category catalog, product reviews, persistent cart/wishlist with Clerk sign-in.",
-  },
-  {
-    label: "Headless CMS",
-    detail: "Embedded Sanity Studio at /studio for managing products, categories, and orders.",
-  },
-  {
-    label: "QRIS Verification Flow",
-    detail: "Receipt upload via Cloudinary paired with automated Meta WhatsApp admin alerts.",
-  },
-];
 
 const Portfolio = () => {
   const [viewportMode, setViewportMode] = useState("desktop");
@@ -66,14 +38,14 @@ const Portfolio = () => {
     <div className="portfolio-container">
       <Reveal variant="fade-up" className="editorial-section-head">
         <div>
-          <span className="editorial-kicker">03 / Selected Works</span>
+          <span className="editorial-kicker">05 / Selected Works</span>
           <h2 className="editorial-title">
             Featured <em>Portfolio</em>
           </h2>
         </div>
         <p className="editorial-lead">
-          Full-stack web engineering and visual storytelling — from live commerce
-          products to curated poster design archives.
+          Full-stack web systems, hospital software, game development, and visual
+          design archives crafted through coursework, teams, and independent builds.
         </p>
       </Reveal>
 
@@ -89,14 +61,14 @@ const Portfolio = () => {
               </div>
 
               <a
-                href={DEGAN_LIVE_URL}
+                href={FEATURED_PROJECT.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="browser-address-bar"
                 title="Open live site in a new tab"
               >
                 <span className="live-indicator" aria-hidden="true" />
-                <span className="address-text">degan-check.vercel.app</span>
+                <span className="address-text">{FEATURED_PROJECT.displayHost}</span>
                 <FaExternalLinkAlt className="address-ext" aria-hidden="true" />
               </a>
 
@@ -151,7 +123,7 @@ const Portfolio = () => {
 
                 <iframe
                   key={reloadSeed}
-                  src={DEGAN_LIVE_URL}
+                  src={FEATURED_PROJECT.liveUrl}
                   title="Degan Check live web application preview"
                   className="project-live-iframe"
                   loading="lazy"
@@ -164,7 +136,7 @@ const Portfolio = () => {
             <div className="browser-status-bar">
               <span>Live interactive preview · Hosted on Vercel</span>
               <a
-                href={DEGAN_LIVE_URL}
+                href={FEATURED_PROJECT.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="browser-fallback-link"
@@ -177,27 +149,19 @@ const Portfolio = () => {
 
         <Reveal variant="fade-left" delay={90} className="project-info-column">
           <div className="project-meta-top">
-            <span className="project-badge">Featured Web App</span>
-            <span className="project-duration">6-Month Build</span>
+            <span className="project-badge">{FEATURED_PROJECT.badge}</span>
+            <span className="project-duration">01 · {FEATURED_PROJECT.period}</span>
           </div>
 
           <h3 id="degan-check-heading" className="project-title">
-            Degan Check
+            {FEATURED_PROJECT.title}
           </h3>
-          <p className="project-subtitle">
-            Fresh Coconut E-Commerce Platform &amp; Content Studio
-          </p>
+          <p className="project-subtitle">{FEATURED_PROJECT.subtitle}</p>
 
-          <p className="project-description">
-            An end-to-end e-commerce web application specializing in fresh coconut
-            products. Engineered with a headless Sanity CMS for editorial and catalog
-            control, Clerk authentication for protected customer flows, and a custom
-            QRIS payment receipt verification pipeline powered by Cloudinary and Meta
-            WhatsApp Cloud API notifications.
-          </p>
+          <p className="project-description">{FEATURED_PROJECT.description}</p>
 
           <div className="project-highlights">
-            {DEGAN_HIGHLIGHTS.map((item) => (
+            {FEATURED_PROJECT.highlights.map((item) => (
               <div key={item.label} className="project-highlight-row">
                 <span className="highlight-label">{item.label}</span>
                 <p className="highlight-detail">{item.detail}</p>
@@ -206,14 +170,14 @@ const Portfolio = () => {
           </div>
 
           <ul className="project-stack-list" aria-label="Technology stack">
-            {DEGAN_STACK.map((tech) => (
+            {FEATURED_PROJECT.stack.map((tech) => (
               <li key={tech}>{tech}</li>
             ))}
           </ul>
 
           <div className="project-cta-group">
             <a
-              href={DEGAN_LIVE_URL}
+              href={FEATURED_PROJECT.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="project-btn project-btn--primary"
@@ -222,7 +186,7 @@ const Portfolio = () => {
               <FaExternalLinkAlt aria-hidden="true" />
             </a>
             <a
-              href={DEGAN_GITHUB_URL}
+              href={FEATURED_PROJECT.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="project-btn project-btn--secondary"
@@ -233,6 +197,60 @@ const Portfolio = () => {
           </div>
         </Reveal>
       </article>
+
+      {/* Additional CV Projects: NutriVa, Midnight RKU 2.01, Gamitivity */}
+      <section className="more-projects-section" aria-labelledby="more-projects-heading">
+        <Reveal variant="fade-up" className="poster-subhead">
+          <div>
+            <span className="portfolio-meta-label">Engineering &amp; Creative Builds · 03 Projects</span>
+            <h3 id="more-projects-heading" className="poster-heading">
+              More Selected Projects
+            </h3>
+          </div>
+          <p className="poster-hint">
+            Hospital nutrition software, exhibited campus fantasy game, and gamified
+            learning web app.
+          </p>
+        </Reveal>
+
+        <div className="more-projects-grid">
+          {ADDITIONAL_PROJECTS.map((project, idx) => (
+            <Reveal
+              key={project.id}
+              variant="fade-up"
+              delay={idx * 80}
+              className="project-card"
+            >
+              <div className="project-card-top">
+                <span className="project-card-index">{project.index}</span>
+                <span
+                  className={`project-card-status ${
+                    project.status === "On Going" ? "is-ongoing" : ""
+                  }`}
+                >
+                  {project.status}
+                </span>
+              </div>
+
+              <span className="project-card-type">{project.type}</span>
+              <h4 className="project-card-title">{project.title}</h4>
+              <p className="project-card-summary">{project.summary}</p>
+
+              <ul className="project-card-highlights">
+                {project.highlights.map((point, i) => (
+                  <li key={i}>{point}</li>
+                ))}
+              </ul>
+
+              <ul className="project-stack-list project-stack-list--compact">
+                {project.stack.map((tech) => (
+                  <li key={tech}>{tech}</li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+      </section>
 
       {/* Poster Design Gallery */}
       <section className="portfolio-posters" aria-labelledby="poster-design-heading">
@@ -289,11 +307,11 @@ const Portfolio = () => {
             <div className="live-modal-bar">
               <div className="live-modal-title">
                 <span className="live-indicator" aria-hidden="true" />
-                <span>degan-check.vercel.app</span>
+                <span>{FEATURED_PROJECT.displayHost}</span>
               </div>
               <div className="live-modal-actions">
                 <a
-                  href={DEGAN_LIVE_URL}
+                  href={FEATURED_PROJECT.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="modal-ext-btn"
@@ -312,7 +330,7 @@ const Portfolio = () => {
               </div>
             </div>
             <iframe
-              src={DEGAN_LIVE_URL}
+              src={FEATURED_PROJECT.liveUrl}
               title="Degan Check expanded live site preview"
               className="live-modal-iframe"
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"

@@ -17,7 +17,7 @@ const CertificationsSection = () => {
         </div>
 
         <div className="certification-body">
-          <span className="editorial-kicker">02 / Credential · 2025</span>
+          <span className="editorial-kicker">04 / Credential · 2025</span>
           <h2 id="certifications-heading" className="certification-title">
             Career Essentials in <em>Cybersecurity</em>
           </h2>

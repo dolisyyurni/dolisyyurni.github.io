@@ -7,15 +7,16 @@ import {
   FaInstagram,
   FaLinkedin,
 } from "react-icons/fa";
+import { HERO_HIGHLIGHTS } from "../data/portfolioData";
 import dolisyImage from "../assets/images/dofy.jpg";
 import "./Hero.css";
 
 const DISCIPLINES = [
-  "Web Engineering",
-  "Next.js & React",
-  "UI & Visual Design",
-  "Machine Learning",
-  "Creative Problem Solving",
+  "Software Engineering",
+  "Full-Stack Development",
+  "Artificial Intelligence",
+  "Digital Design",
+  "Data-Driven Solutions",
 ];
 
 const Hero = () => {
@@ -52,19 +53,19 @@ const Hero = () => {
         <div className="hero-text">
           <div className="hero-meta-row hero-anim" style={{ "--delay": "60ms" }}>
             <span className="hero-status-dot" aria-hidden="true" />
-            <span className="hero-kicker">IPB University · Computer Science</span>
+            <span className="hero-kicker">Third-Year CS · IPB University</span>
           </div>
 
           <h1 className="hero-title hero-anim" style={{ "--delay": "140ms" }}>
-            Designing &amp; building{" "}
-            <em>thoughtful</em> web experiences.
+            Engineering <em>thoughtful</em> digital systems &amp; design.
           </h1>
 
           <p className="hero-copy hero-anim" style={{ "--delay": "220ms" }}>
-            I&apos;m <strong>Dolisy Febriani Yurni</strong> — an undergraduate
-            Computer Science student based in Bogor, Indonesia. I blend modern
-            full-stack engineering with visual storytelling to turn ideas into
-            warm, practical digital products.
+            I&apos;m <strong>Dolisy Febriani Yurni</strong> — a third-year Computer
+            Science student specializing in Software Engineering, Artificial
+            Intelligence, and Digital Design. Experienced across 5+ leadership roles
+            and full-stack web development, focused on scalable, efficient, and
+            user-centered applications.
           </p>
 
           <div className="hero-actions hero-anim" style={{ "--delay": "300ms" }}>
@@ -146,8 +147,17 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Editorial Focus Strip */}
-      <div className="hero-discipline-strip hero-anim" style={{ "--delay": "460ms" }}>
+      {/* Key Highlights & Focus Strip */}
+      <div className="hero-stats-strip hero-anim" style={{ "--delay": "440ms" }}>
+        {HERO_HIGHLIGHTS.map((stat) => (
+          <div key={stat.label} className="hero-stat-item">
+            <span className="hero-stat-value">{stat.value}</span>
+            <span className="hero-stat-label">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="hero-discipline-strip hero-anim" style={{ "--delay": "500ms" }}>
         <span className="discipline-label">Focus</span>
         <ul className="discipline-list">
           {DISCIPLINES.map((item) => (
