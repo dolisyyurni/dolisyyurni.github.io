@@ -97,6 +97,6 @@ export const SKILL_GROUPS = [
 export const HERO_HIGHLIGHTS = [
   { value: "3.46", label: "GPA / 4.00" },
   { value: "5+", label: "Leadership Roles" },
-  { value: "1M+", label: "MPKMB Store Reach" },
+  { value: "1M+", label: "MPKMB Store Engagements" },
   { value: "3+", label: "Shipped Projects" },
 ];
