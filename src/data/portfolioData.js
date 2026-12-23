@@ -14,7 +14,7 @@ export const LIVE_PROJECTS = [
     displayHost: "degan-check.vercel.app",
     githubUrl: "https://github.com/dolisyyurni/degan_check",
     description:
-      "Full-stack e-commerce platform digitalizing coconut sales in Lampung with Clerk auth, Sanity headless CMS, and QRIS receipt verification.",
+      "Full stack e-commerce platform digitalizing coconut sales in Lampung with Clerk auth, Sanity headless CMS, and QRIS receipt verification.",
     highlights: [
       {
         label: "Auth & CMS",
@@ -25,7 +25,7 @@ export const LIVE_PROJECTS = [
         detail: "Cloudinary receipt upload with automated WhatsApp order alerts to admin.",
       },
     ],
-    stack: ["Next.js", "TypeScript", "Sanity", "Clerk", "Cloudinary"],
+    stack: ["Next.js", "TypeScript", "Sanity", "Clerk", "Cloudinary", "Zustand"],
     reverse: false,
   },
   {
@@ -42,7 +42,7 @@ export const LIVE_PROJECTS = [
       "Fantasy game set inside IPB's FMIPA building where a CS student wakes up in RKU 2.01 at midnight. Exhibited at IPB 2026 New Student Orientation.",
     highlights: [
       {
-        label: "Custom Pixel Art",
+        label: "ROLE:Custom Pixel Art",
         detail: "Components and backgrounds crafted from scratch in Ibis Paint X & Aseprite.",
       },
       {
@@ -50,7 +50,7 @@ export const LIVE_PROJECTS = [
         detail: "Idle, walking & running animations across front, back, and side perspectives.",
       },
     ],
-    stack: ["GDScript", "Python", "Aseprite", "Ibis Paint X"],
+    stack: ["Aseprite", "Ibis Paint X"],
     reverse: true,
   },
 ];
