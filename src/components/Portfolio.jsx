@@ -282,8 +282,8 @@ const Portfolio = () => {
         <Reveal variant="fade-up" className="poster-subhead">
           <div>
             <span className="portfolio-meta-label">Visual Craft · 06 Selected Posters</span>
-            <h3 id="poster-design-heading" className="poster-heading">
-              Poster Design Archive
+            <h3 id="poster-design-heading" className="poster-heading editorial-title">
+              Poster Design <em>Archive</em>
             </h3>
           </div>
           <p className="poster-hint align-right">

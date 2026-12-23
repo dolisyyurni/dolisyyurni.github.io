@@ -36,7 +36,7 @@
 
 .skills-title {
   font-family: var(--font-display);
-  font-size: clamp(1.42rem, 2.5vw, 1.95rem);
+  font-size: clamp(1.7rem, 3.1vw, 2.4rem);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.024em;
@@ -275,5 +275,51 @@
 
   .skills-marquee-track {
     animation: none !important;
+  }
+}
+
+/* Logo only toolkit */
+.skills-head {
+  justify-content: space-between;
+  margin-bottom: 1.15rem;
+}
+
+.toolkit-logo-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.7rem;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15rem 0 0.65rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-border) transparent;
+}
+
+.toolkit-logo {
+  flex: 0 0 68px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--ink-primary);
+  background: color-mix(in srgb, var(--bg-elevated) 82%, transparent);
+  border: 1px solid var(--rule-hairline);
+  border-radius: 18px;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  transition: color 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.toolkit-logo:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 520px) {
+  .toolkit-logo {
+    flex-basis: 60px;
+    border-radius: 13px;
+    font-size: 1.45rem;
   }
 }
