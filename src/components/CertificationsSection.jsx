@@ -1,5 +1,5 @@
 import { FaCheckCircle, FaExternalLinkAlt } from "react-icons/fa";
-import cert1 from "./img/cert1.jpeg";
+import cert1 from "../assets/images/cert1.jpeg";
 import Reveal from "./Reveal";
 import "./CertificationsSection.css";
 

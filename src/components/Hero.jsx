@@ -7,7 +7,7 @@ import {
   FaInstagram,
   FaLinkedin,
 } from "react-icons/fa";
-import dolisyImage from "./img/dofy.jpg";
+import dolisyImage from "../assets/images/dofy.jpg";
 import "./Hero.css";
 
 const DISCIPLINES = [

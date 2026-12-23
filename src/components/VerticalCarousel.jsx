@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FaChevronLeft, FaChevronRight, FaExpand, FaTimes } from "react-icons/fa";
-import poster1 from "./img/poster2.png";
-import poster2 from "./img/poster3.png";
-import poster3 from "./img/poster4.jpg";
-import poster4 from "./img/poster5.png";
-import poster5 from "./img/poster6.png";
-import poster6 from "./img/poster7.png";
+import poster1 from "../assets/posters/poster2.png";
+import poster2 from "../assets/posters/poster3.png";
+import poster3 from "../assets/posters/poster4.jpg";
+import poster4 from "../assets/posters/poster5.png";
+import poster5 from "../assets/posters/poster6.png";
+import poster6 from "../assets/posters/poster7.png";
 import "./VerticalCarousel.css";
 
 const POSTERS = [
