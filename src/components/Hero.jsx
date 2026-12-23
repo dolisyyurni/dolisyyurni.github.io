@@ -16,7 +16,6 @@ const DISCIPLINES = [
   "Full-Stack Development",
   "Artificial Intelligence",
   "Digital Design",
-  "Data-Driven Solutions",
 ];
 
 const Hero = () => {
@@ -147,23 +146,25 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Key Highlights & Focus Strip */}
-      <div className="hero-stats-strip hero-anim" style={{ "--delay": "440ms" }}>
-        {HERO_HIGHLIGHTS.map((stat) => (
-          <div key={stat.label} className="hero-stat-item">
-            <span className="hero-stat-value">{stat.value}</span>
-            <span className="hero-stat-label">{stat.label}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="hero-discipline-strip hero-anim" style={{ "--delay": "500ms" }}>
-        <span className="discipline-label">Focus</span>
-        <ul className="discipline-list">
-          {DISCIPLINES.map((item) => (
-            <li key={item}>{item}</li>
+      {/* Compact Key Highlights & Focus Band */}
+      <div className="hero-bottom-band hero-anim" style={{ "--delay": "440ms" }}>
+        <div className="hero-stats-strip">
+          {HERO_HIGHLIGHTS.map((stat) => (
+            <div key={stat.label} className="hero-stat-item">
+              <span className="hero-stat-value">{stat.value}</span>
+              <span className="hero-stat-label">{stat.label}</span>
+            </div>
           ))}
-        </ul>
+        </div>
+
+        <div className="hero-discipline-strip">
+          <span className="discipline-label">Focus</span>
+          <ul className="discipline-list">
+            {DISCIPLINES.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );

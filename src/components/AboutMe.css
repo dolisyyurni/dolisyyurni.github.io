@@ -2,10 +2,10 @@
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: clamp(3rem, 6vw, 4.75rem) 0;
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(3rem, 6vw, 4.5rem);
+  gap: clamp(2.25rem, 4.5vw, 3.25rem);
 }
 
 .leadership-section,
@@ -15,9 +15,9 @@
   min-width: 0;
 }
 
-/* Compact Horizontal Toolkit Strip */
+/* Compact Animated Horizontal Toolkit */
 .skills-section {
-  padding-top: clamp(2rem, 4vw, 2.75rem);
+  padding-top: clamp(1.5rem, 3vw, 2.25rem);
   border-top: 1px solid var(--rule-hairline);
 }
 
@@ -26,8 +26,8 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  margin-bottom: 1.35rem;
+  gap: 0.4rem 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .skills-head .editorial-kicker {
@@ -36,9 +36,9 @@
 
 .skills-title {
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-size: clamp(1.42rem, 2.5vw, 1.95rem);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.024em;
   color: var(--ink-primary);
 }
@@ -53,68 +53,227 @@
   width: 100%;
   overflow-x: auto;
   scrollbar-width: thin;
-  padding-bottom: 0.35rem;
+  padding-bottom: 0.3rem;
 }
 
+/* Proportional columns eliminate empty whitespace & ugly wrapping */
 .skills-horizontal-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(170px, 1fr));
-  gap: 0.85rem;
-  min-width: 820px;
+  grid-template-columns:
+    minmax(185px, 1.25fr)
+    minmax(185px, 1.2fr)
+    minmax(122px, 0.72fr)
+    minmax(155px, 0.96fr)
+    minmax(185px, 1.12fr);
+  gap: 0.72rem;
+  align-items: stretch;
+  min-width: 860px;
+}
+
+/* Subtle spotlight: non-hovered siblings soften slightly */
+.skills-horizontal-grid:hover .skill-col:not(:hover) {
+  opacity: 0.68;
 }
 
 .skill-col {
-  padding: 1rem 1.05rem;
+  position: relative;
+  padding: 0.88rem 0.92rem 0.95rem;
   border-radius: var(--radius-sm);
   background: var(--bg-elevated);
   border: 1px solid var(--rule-hairline);
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  transition: border-color 0.25s ease;
+  gap: 0.62rem;
+  overflow: hidden;
+  transition:
+    transform 0.34s var(--ease-editorial),
+    border-color 0.26s ease,
+    box-shadow 0.34s var(--ease-editorial),
+    opacity 0.26s ease;
+}
+
+/* Animated Terracotta Sweep Bar along top edge */
+.skill-col::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-sage));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s var(--ease-editorial);
 }
 
 .skill-col:hover {
+  transform: translateY(-4px);
   border-color: var(--accent-border);
+  box-shadow: 0 16px 32px rgba(24, 22, 21, 0.09);
+  opacity: 1 !important;
+}
+
+.skill-col:hover::before {
+  transform: scaleX(1);
+}
+
+.skill-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--rule-hairline);
 }
 
 .skill-col-label {
   font-family: var(--font-mono);
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent);
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.skill-col-count {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.skill-col:hover .skill-col-count {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .skill-tag-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.36rem;
+  gap: 0.34rem;
   list-style: none;
 }
 
-.skill-tag-list li {
-  font-size: 0.78rem;
+.skill-chip {
+  font-size: 0.77rem;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--ink-primary);
   background: var(--bg-canvas);
   border: 1px solid var(--rule-hairline);
-  padding: 0.22rem 0.54rem;
+  padding: 0.24rem 0.52rem;
   border-radius: 6px;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0) scale(0.96);
+  transition:
+    transform 0.28s var(--ease-editorial),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+/* Staggered wave entrance once parent Reveal becomes visible */
+.skill-col.is-visible .skill-chip {
+  animation: skillChipIn 0.45s var(--ease-editorial) forwards;
+  animation-delay: calc(var(--col-idx, 0) * 65ms + var(--chip-idx, 0) * 38ms + 110ms);
+}
+
+@keyframes skillChipIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.skill-chip:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--accent-ink);
+}
+
+/* Compact Seamless Marquee Ribbon */
+.skills-marquee {
+  margin-top: 0.85rem;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--rule-hairline);
+  border-bottom: 1px solid var(--rule-hairline);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.skills-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: max-content;
+  animation: toolkitMarquee 32s linear infinite;
+}
+
+.skills-marquee:hover .skills-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes toolkitMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.marquee-item::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.55;
 }
 
 @media (max-width: 920px) {
   .skills-horizontal-grid {
     display: flex;
-    gap: 0.75rem;
+    gap: 0.7rem;
     min-width: max-content;
   }
 
+  .skills-horizontal-grid:hover .skill-col:not(:hover) {
+    opacity: 1;
+  }
+
   .skill-col {
-    width: 215px;
+    width: 220px;
     flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-chip {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .skills-marquee-track {
+    animation: none !important;
   }
 }

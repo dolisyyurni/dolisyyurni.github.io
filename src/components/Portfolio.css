@@ -2,17 +2,17 @@
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+  padding: clamp(2.75rem, 5.5vw, 4.25rem) 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(4rem, 7.5vw, 5.75rem);
+  gap: clamp(2.75rem, 5.5vw, 4rem);
 }
 
 /* Flagship Live Preview Stack */
 .live-projects-stack {
   display: flex;
   flex-direction: column;
-  gap: clamp(3.5rem, 6.5vw, 5rem);
+  gap: clamp(2.75rem, 5vw, 3.75rem);
 }
 
 .project-showcase {
@@ -590,6 +590,11 @@
   max-width: 40ch;
 }
 
+.poster-hint.align-right {
+  text-align: right;
+  margin-left: auto;
+}
+
 /* GitHub Archive Strip */
 .code-archive-strip {
   display: flex;
@@ -773,6 +778,11 @@
 
   .nutriva-stack {
     justify-content: flex-start;
+  }
+
+  .poster-hint.align-right {
+    text-align: left;
+    margin-left: 0;
   }
 }
 
