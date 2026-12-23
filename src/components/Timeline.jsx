@@ -124,8 +124,7 @@ const Timeline = () => {
 
         <div className="lt-head-right">
           <p className="editorial-lead">
-            Eight leadership, creative, and community roles across IPB University
-            and Bogor. Slide across the timeline to explore each chapter.
+            Key campus, creative, and community roles — slide sideways to browse.
           </p>
 
           <div className="lt-controls" aria-label="Timeline navigation controls">
@@ -222,6 +221,11 @@ const Timeline = () => {
                         src={item.photo}
                         alt={item.photoAlt || `${item.role} at ${item.organization}`}
                         className="lt-photo-img"
+                        style={
+                          item.photoPosition
+                            ? { objectPosition: item.photoPosition }
+                            : undefined
+                        }
                         loading="lazy"
                       />
                     ) : (

@@ -126,7 +126,7 @@ const Contact = () => {
       <div className="contact-grid">
         {/* Left: Direct Professional Information */}
         <Reveal variant="fade-up" className="contact-info-column">
-          <span className="editorial-kicker">06 / Get in Touch</span>
+          <span className="editorial-kicker">05 / Get in Touch</span>
           <h2 className="contact-heading">
             Let&apos;s build something <em>meaningful</em> together.
           </h2>
