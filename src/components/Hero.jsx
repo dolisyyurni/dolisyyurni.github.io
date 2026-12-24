@@ -56,11 +56,11 @@ const Hero = () => {
           </div>
 
           <h1 className="hero-title hero-anim" style={{ "--delay": "140ms" }}>
-            Engineering <em>thoughtful</em> digital systems &amp; design.
+            Building <em>thoughtful</em> software &amp; digital experiences
           </h1>
 
           <p className="hero-copy hero-anim" style={{ "--delay": "220ms" }}>
-            I&apos;m <strong>Dolisy Febriani Yurni</strong> — a third-year Computer
+            I&apos;m <strong>Dolisy Febriani Yurni</strong>, a third-year Computer
             Science student specializing in Software Engineering, Artificial
             Intelligence, and Digital Design. Experienced across 5+ leadership roles
             and full-stack web development, focused on scalable, efficient, and
