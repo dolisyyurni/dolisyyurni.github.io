@@ -1,4 +1,4 @@
-# Dolisy Yurni — Personal Portfolio
+# Personal Portfolio
 
 Personal portfolio website built with React and Vite in a warm light editorial design.
 
