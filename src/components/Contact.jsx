@@ -13,14 +13,11 @@ import {
   FaLinkedinIn,
   FaMapMarkerAlt,
   FaPaperPlane,
-  FaWhatsapp,
 } from "react-icons/fa";
 import Reveal from "./Reveal";
 import "./Contact.css";
 
 const CONTACT_EMAIL = "yurnidolisy@gmail.com";
-const CONTACT_PHONE = "+62 83801999407";
-const WHATSAPP_URL = "https://wa.me/6283801999407";
 
 const INQUIRY_TOPICS = [
   "Collaboration",
@@ -163,32 +160,6 @@ const Contact = () => {
               {copied ? <FaCheck aria-hidden="true" /> : <FaCopy aria-hidden="true" />}
               <span>{copied ? "Copied" : "Copy"}</span>
             </button>
-          </div>
-
-          {/* Phone / WhatsApp Card */}
-          <div className="email-card">
-            <div className="email-card-left">
-              <span className="email-card-icon is-sage" aria-hidden="true">
-                <FaWhatsapp />
-              </span>
-              <div className="email-card-meta">
-                <span className="email-card-label">Phone / WhatsApp</span>
-                <a href="tel:+6283801999407" className="email-card-address">
-                  {CONTACT_PHONE}
-                </a>
-              </div>
-            </div>
-
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="copy-email-btn"
-              aria-label="Chat via WhatsApp"
-            >
-              <span>Message</span>
-              <FaExternalLinkAlt aria-hidden="true" />
-            </a>
           </div>
 
           <div className="contact-location-row">

@@ -6,6 +6,7 @@ import {
   FaGithub,
   FaInstagram,
   FaLinkedin,
+  FaFilePdf,
 } from "react-icons/fa";
 import { HERO_HIGHLIGHTS } from "../data/portfolioData";
 import dolisyImage from "../assets/images/dofy.jpg";
@@ -108,6 +109,16 @@ const Hero = () => {
             >
               <FaInstagram aria-hidden="true" />
               <span>Instagram</span>
+            </a>
+            <a
+              href="https://drive.google.com/file/d/1u88-_zXJLE9PAKOtGSYQG4z9EWtLtMME/view?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-social-link"
+              aria-label="View CV"
+            >
+              <FaFilePdf aria-hidden="true" />
+              <span>CV</span>
             </a>
           </div>
         </div>
