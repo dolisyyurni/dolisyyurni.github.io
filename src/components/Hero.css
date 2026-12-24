@@ -367,9 +367,23 @@
     gap: 2.5rem;
   }
 
+  .hero-text {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-meta-row {
+    justify-content: center;
+  }
+
+  .hero-title {
+    max-width: 18ch;
+    text-align: center;
+  }
+
   .hero-visual {
     order: -1;
-    justify-content: flex-start;
+    justify-content: center;
   }
 
   .editorial-portrait-wrap {
