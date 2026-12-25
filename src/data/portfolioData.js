@@ -35,10 +35,10 @@ export const LIVE_PROJECTS = [
     displayHost: "rku201.vercel.app",
     githubUrl: "",
     description:
-      "Fantasy game set inside IPB's FMIPA building where a CS student wakes up in RKU 2.01 at midnight. Exhibited at IPB 2026 New Student Orientation.",
+      "Fantasy game set inside IPB's FMIPA building where a CS student wakes up in RKU 2.01 at midnight.",
     highlights: [
       {
-        label: "ROLE:Custom Pixel Art",
+        label: "ROLE: Custom Pixel Art",
         detail: "Components and backgrounds crafted from scratch in Ibis Paint X & Aseprite.",
       },
       {
@@ -91,7 +91,6 @@ export const SKILL_GROUPS = [
 ];
 
 export const HERO_HIGHLIGHTS = [
-  { value: "3.46", label: "GPA / 4.00" },
   { value: "5+", label: "Leadership Roles" },
   { value: "1M+", label: "MPKMB Store Engagements" },
   { value: "3+", label: "Shipped Projects" },

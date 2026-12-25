@@ -286,7 +286,7 @@
 
 .hero-stats-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem 1.5rem;
   padding: 1rem 0;
 }
@@ -358,6 +358,11 @@
 }
 
 @media (max-width: 880px) {
+  .hero-stat-item {
+    align-items: center;
+    text-align: center;
+  }
+
   .hero {
     padding-top: 1.5rem;
   }
@@ -390,9 +395,6 @@
     width: clamp(210px, 58vw, 278px);
   }
 
-  .hero-stats-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 480px) {
